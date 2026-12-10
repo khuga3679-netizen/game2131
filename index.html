@@ -984,9 +984,12 @@ function qsResult(i,type,r){const c=QD[i],last=i==QD.length-1,cd=CX[c.cx];
 </script><div id="lg"><div class="lgb"><h2>ล้านนา: ศึกชิงจักรวาล</h2><div style="font-size:13px;opacity:.8">เข้าสู่ระบบก่อนเล่น ความคืบหน้าจะบันทึกอัตโนมัติในบัญชีของคุณ</div><input id="lge" type="email" placeholder="อีเมล" autocomplete="email"><input id="lgp" type="password" placeholder="รหัสผ่าน (6 ตัวขึ้นไป)" autocomplete="current-password"><div id="lgm"></div><button data-s="1" id="lgi">เข้าสู่ระบบ</button><button data-s="1" id="lgr">สมัครสมาชิก</button><button data-s="1" id="lgg">เข้าสู่ระบบด้วย Google</button><a id="lgf">ลืมรหัสผ่าน?</a></div></div><div id="acc"></div>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getAnalytics}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
 import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signInWithPopup,GoogleAuthProvider,signOut,sendPasswordResetEmail}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import{getFirestore,doc,getDoc,setDoc}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-const app=initializeApp({apiKey:"AIzaSyCZzLAJgIOMsLw6GqYvP14pzz4GCL5lKLY",authDomain:"limezsalt-gallery.firebaseapp.com",projectId:"limezsalt-gallery",storageBucket:"limezsalt-gallery.firebasestorage.app",messagingSenderId:"473890611660",appId:"1:473890611660:web:f2bcea911f8f4db2733d69"}),au=getAuth(app),db=getFirestore(app);
+const firebaseConfig={apiKey:"AIzaSyDqPTmjm_Mxw1aV8HmWe2aoN2WfuLDIGAM",authDomain:"possession-25443.firebaseapp.com",projectId:"possession-25443",storageBucket:"possession-25443.firebasestorage.app",messagingSenderId:"224868537777",appId:"1:224868537777:web:98a291ebe199131b8c9990",measurementId:"G-RQ9BGLT29J"};
+const app=initializeApp(firebaseConfig);try{getAnalytics(app)}catch(e){}
+const au=getAuth(app),db=getFirestore(app);
 const $=i=>document.getElementById(i),M=t=>$('lgm').textContent=t,LK=['lannaPR','lannaSv1','lannaSvA','lannaSv1m','lannaSvAm'],_s=Storage.prototype.setItem,_r=Storage.prototype.removeItem;
 let uid=null,ready=false,tm=0;
 const flush=async()=>{clearTimeout(tm);tm=0;if(!uid||!ready)return;let d={};LK.forEach(k=>{let v=localStorage.getItem(k);if(v!=null)d[k]=v});try{await setDoc(doc(db,'users',uid),{d,ts:Date.now()})}catch(e){console.error(e)}};
