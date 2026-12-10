@@ -261,7 +261,7 @@ let hx=(P.x+1.5)*T,hy=(P.y+4.5)*T;
 for(let i=0;i<5;i++)mu('worker',0,hx-60+i*30,hy+20);for(let i=0;i<2;i++)mu('builder',0,hx+90,hy+10+i*28);
 for(let i=0;i<3;i++)mu('spear',0,hx-50+i*30,hy+70);mu('scout',0,hx+60,hy+50);
 let hm=1+Math.min(n,8)*.2;mb('hall',1,E.x,E.y,1,hm);mb('tower',1,E.x-3,E.y+3,1,hm);mb('tower',1,E.x+4,E.y+4,1,hm);mb('camp',1,E.x-5,E.y,1,hm);mb('house',1,E.x+4,E.y,1,hm);if(n>=2)mb('temple',1,E.x,E.y+5,1,hm);if(n>=3)mb('tower',1,E.x-4,E.y+6,1,hm);
-{const bl=ents.filter(e=>e.k=='b'),M=T*1.5;ents=ents.filter(r=>r.k!='r'||!bl.some(b=>Math.abs(r.x-b.x)<b.sz/2+(r.sz||26)/2+M&&Math.abs(r.y-b.y)<b.sz/2+(r.sz||26)/2+M))}eAI={g:60,w:0};for(let i=0;i<3+Math.min(n,8)*2;i++)mu(CS.u[i%CS.u.length],1,(E.x+1.5)*T+rnd(-80,80),(E.y+5)*T+rnd(-30,30));
+{const bl=ents.filter(e=>e.k=='b'),M=T*1.5;ents=ents.filter(r=>r.k!='r'||!bl.some(b=>Math.abs(r.x-b.x)<b.sz/2+(r.sz||26)/2+M&&Math.abs(r.y-b.y)<b.sz/2+(r.sz||26)/2+M))}eAI=botNew(n);for(let i=0;i<3+Math.min(n,8)*2;i++)mu(CS.u[i%CS.u.length],1,(E.x+1.5)*T+rnd(-80,80),(E.y+5)*T+rnd(-30,30));for(let i=0;i<4+Math.min(n,8);i++)mu('worker',1,(E.x+1.5)*T+rnd(-60,60),(E.y+4)*T+rnd(-20,20));
 startBattle();let h=ents.find(e=>e.t=='hall'&&e.team===0);Z=.85;cam={x:h.x-W/Z/2,y:h.y-H/Z/2};
 mc=document.createElement('canvas');mc.width=MW*T;mc.height=MH*T;let g=mc.getContext('2d');
 paintMap(g,n);
@@ -287,7 +287,7 @@ let n=u.job;if(!n||n.hp<=0||(n.k=='r'&&n.amt<=0)){n=u.job=near(u,e=>((e.k=='r'&&
 if(D(u,n)<(n.sz||30)/2+14){u.wk=performance.now()+250;u.gt+=dt;if(u.gt>GT(u)){u.gt=0;u.cn++;u.ct=CTM[u.jt];cdx('r_'+(u.jt=='farm'?'tree':u.jt));if(n.k=='r')n.amt--}}else step(u,n.x,n.y,dt)}
 function upd(u,dt){let d=U[u.t];u.cd-=dt;u.sc-=dt;
 if(u.life!=null){u.life-=dt;if(u.life<=0)u.hp=0}
-if(u.jt){gather(u,dt);return}
+if(u.jt){(u.team===1?egather:gather)(u,dt);return}
 if(u.build){let b=u.build;if(b.hp<=0||(b.bp>=1&&b.hp>=b.mx-1))u.build=null;else{if(D(u,b)<b.sz/2+26){u.wk=performance.now()+250;if(b.bp<1)b.bw=(b.bw||0)+1;else if(res[2]>0){res[2]-=dt*3;b.hp=Math.min(b.mx,b.hp+b.mx*.05*dt)}}else step(u,b.x,b.y,dt);return}}
 if(u.cap){let b=u.cap;if(b.hp<=0||b.team===0)u.cap=null;else{if(D(u,b)<b.sz/2+26){u.c2=(u.c2||0)+dt;if(u.c2>6){b.team=0;b.q=[];u.cap=null;u.c2=0;toast('ยึดอาคารศัตรูสำเร็จ!')}}else step(u,b.x,b.y,dt);return}}
 if(u.tg&&(u.tg.hp<=0||(d.heal&&u.tg.hp>=u.tg.mx)))u.tg=null;
@@ -297,17 +297,92 @@ else if(u.team===1||!u.dst||u.ac){u.tg=seek(u,u.ac||u.team===1?230:(d.r>60?d.r+4
 if(u.tg){let t=u.tg,dd=D(u,t)-(t.sz||0)/2,rr=d.r*(u.fm==2&&d.r>60?1.15:1);
 if(!u.ord&&!d.heal&&D(u,t)>340){u.tg=null;return}
 if(dd<=rr){if(d.heal){t.hp=Math.min(t.mx,t.hp+14*dt*HR);if(Math.random()<.03)fxs('hl',t.x,t.y,.6,.7)}else if(u.cd<=0){u.cd=t.k=='b'&&d.big?1.4:1;hit(u,t)}}else step(u,t.x,t.y,dt);return}
-if(u.dst){step(u,u.dst.x,u.dst.y,dt);if(Math.hypot(u.dst.x-u.x,u.dst.y-u.y)<6)u.dst=null}}
+if(u.dst){step(u,u.dst.x,u.dst.y,dt);if(u.dst&&Math.hypot(u.dst.x-u.x,u.dst.y-u.y)<6)u.dst=null}}
 function bupd(b,dt){let d=B[b.t];
 if(b.bp<1){let r=dt/d.t*(b.team?1:(b.bw||0));b.bw=0;b.bp+=r;b.hp=Math.min(b.mx,b.hp+b.mx*.8*r);if(b.bp>=1){b.bp=1;b.hp=Math.min(b.hp,b.mx);if(b.team===0)toast(d.g+' '+d.n+' สร้างเสร็จ')}return}
 if(b.t=='monument')b.sw=Math.max(0,(b.sw==null?150:b.sw)-dt);if(d.atk){b.cd-=dt;if(b.cd<=0){let t=near(b,e=>e.k=='u'&&e.team!==b.team&&truce<=0&&D(b,e)<190);if(t){b.cd=1;hit(b,t)}}}
 if(b.q.length){let k=b.q[0];b.qp+=dt/U[k].t;if(b.qp>=1){b.qp=0;b.q.shift();let p=U[k].sea?wt(b):{x:b.x+rnd(-20,20),y:b.y+b.sz/2+18};if(!p)return;let u=mu(k,0,p.x,p.y);if(b.rally&&!U[k].sea)u.dst={...b.rally}}}}
 function wt(b){let cx=b.x/T|0,cy=b.y/T|0;for(let r=1;r<9;r++)for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){let a=cx+i,c=cy+j;if(a>=0&&c>=0&&a<MW&&c<MH&&map[c*MW+a]==2)return{x:a*T+16,y:c*T+16}}return null}
 const pw=t=>ents.filter(e=>e.k=='u'&&e.team===t&&e.t!='worker').reduce((s,e)=>s+e.hp,0);
-function ai(dt){let h=ents.find(e=>e.t=='hall'&&e.team===1);if(!h)return;eAI.g+=dt*(5+Math.min(st,8)*2);eAI.w+=dt;
-let us=ents.filter(e=>e.k=='u'&&e.team===1),pool=CS.u,t=pool[Math.random()*pool.length|0],c=U[t].hp*.9+30;
-if(eAI.g>=c&&us.length<26+Math.min(st,8)*6){eAI.g-=c;mu(t,1,h.x+rnd(-70,70),h.y+rnd(70,100))}
-if(prep<=0&&truce<=0&&eAI.w>Math.max(60-st*5,30)){let id=us.filter(u=>!u.dst&&!u.tg);if(id.length>=3+st*2){let tg=near(h,e=>e.team===0&&e.k=='b');if(tg){id.forEach(u=>{u.dst={x:tg.x+rnd(-40,40),y:tg.y+rnd(-40,40)};u.ac=1});eAI.w=0;toast('⚠ ศัตรูยกทัพมาแล้ว!')}}}}
+/* ===== บอทศัตรู (Enemy Bot): มีเศรษฐกิจ สร้างฐาน ผลิตทหาร ป้องกัน และยกทัพเป็นระลอก ===== */
+const EJ=['farm','tree','gold',null,'stone','iron','silk','spice'];
+function botNew(n){let s=Math.min(n,8);return{w:0,t:0,nw:0,wv:0,w0:0,bt:0,hm:1+s*.2,r:[220+s*30,220+s*30,120+s*25,0,40+s*10,20+s*5,0,0]}}
+const ecan=c=>c.every((v,i)=>eAI.r[i]>=v),epay=c=>c.forEach((v,i)=>eAI.r[i]-=v);
+function eok(t,tx,ty){let d=B[t],s=d.sz,cx=tx*T+s*T/2,cy=ty*T+s*T/2;
+for(let i=0;i<s;i++)for(let j=0;j<s;j++){let a=tx+i,b=ty+j;if(a<1||b<1||a>=MW-1||b>=MH-1||map[b*MW+a]==2||map[b*MW+a]>=4)return 0}
+for(const e of ents){if(e.k=='u')continue;let g=(e.sz||26)/2+s*T/2+(e.k=='r'?T*.9:14);if(Math.abs(e.x-cx)<g&&Math.abs(e.y-cy)<g)return 0}
+return 1}
+function eplace(t,h,a0,r0,r1,sp){r1+=(eAI.fl||0)*40;for(let i=0;i<160;i++){let a=a0==null?rnd(0,6.283):a0+rnd(-sp,sp),r=rnd(r0,r1),s=B[t].sz,tx=Math.floor((h.x+Math.cos(a)*r)/T-s/2+.5),ty=Math.floor((h.y+Math.sin(a)*r)/T-s/2+.5);if(eok(t,tx,ty))return{tx,ty}}return null}
+function egather(u,dt){
+if(u.cn>=10){let h=near(u,e=>e.k=='b'&&e.team===1&&(e.t=='hall'||e.t=='depot')&&e.bp>=1);if(!h){u.jt=null;return}
+if(D(u,h)<h.sz/2+16){eAI.r[u.ct]+=u.cn*(1+Math.min(st,8)*.1);u.cn=0}else step(u,h.x,h.y,dt);return}
+let n=u.job;if(!n||n.hp<=0||(n.k=='r'&&n.amt<=0)){n=u.job=near(u,e=>((e.k=='r'&&e.t==u.jt&&e.amt>0)||(u.jt=='farm'&&e.t=='farm'&&e.team===1&&e.bp>=1))&&D(u,e)<600);if(!n){u.jt=null;return}}
+if(D(u,n)<(n.sz||30)/2+14){u.wk=performance.now()+250;u.gt+=dt;if(u.gt>.7){u.gt=0;u.cn++;u.ct=CTM[u.jt];if(n.k=='r')n.amt--}}else step(u,n.x,n.y,dt)}
+function ai(dt){
+let h=ents.find(e=>e.t=='hall'&&e.team===1);if(!h)return;
+if(!eAI.r)Object.assign(eAI,botNew(st));
+const E=eAI,s=Math.min(st,8);
+/* ผลิตหน่วย: นับเวลาทุกเฟรม */
+for(const b of ents)if(b.k=='b'&&b.team===1&&b.ek){b.et-=dt;if(b.et<=0){let k=b.ek;b.ek=null;let u=mu(k,1,b.x+rnd(-24,24),b.y+b.sz/2+20);if(k!='worker'&&E.rx!=null)u.dst={x:E.rx+rnd(-50,50),y:E.ry+rnd(-50,50)}}}
+E.w+=dt;if((E.t+=dt)<1)return;E.t=0;
+E.r[0]+=.5+s*.3;E.r[1]+=.5+s*.3;E.r[2]+=.25+s*.15;
+const us=ents.filter(e=>e.k=='u'&&e.team===1),ws=us.filter(u=>u.t=='worker'),army=us.filter(u=>u.t!='worker'&&u.t!='builder'),
+bs=ents.filter(e=>e.k=='b'&&e.team===1),pu=ents.filter(e=>e.k=='u'&&e.team===0),pb=ents.filter(e=>e.k=='b'&&e.team===0);
+const ph=pb.find(e=>e.t=='hall')||pb[0];
+if(ph){let a=Math.atan2(ph.y-h.y,ph.x-h.x);E.ang=a;E.rx=h.x+Math.cos(a)*170;E.ry=h.y+Math.sin(a)*170}
+const cnt=t=>bs.filter(b=>b.t==t).length,done=t=>bs.filter(b=>b.t==t&&b.bp>=1).length;
+const epop=us.length+bs.filter(b=>b.ek).length,ecap=12+(done('house')+done('hall'))*6;
+const pcap=12+(cnt('house')+done('hall'))*6;
+const atk=prep<=0&&truce<=0&&tut<0;
+const thr=truce>0?null:near(h,e=>e.k=='u'&&e.team===0&&e.t!='worker'&&e.t!='builder'&&bs.some(b=>D(b,e)<300));
+const src=i=>i==0||(EJ[i]&&ents.some(e=>e.k=='r'&&e.t==EJ[i]&&e.amt>0&&D(e,h)<560));
+/* วางแผนก่อสร้าง */
+let need=null,saving=0;
+const poolU=CS.u.slice();if(s>=2&&poolU.includes('archer'))poolU.push('crossbow');
+const nb=new Set(poolU.map(k=>U[k].b));
+const plan=[['house',epop>=pcap-4&&cnt('house')<12],['camp',nb.has('camp')&&!cnt('camp')],['farm',cnt('farm')<2+(s>=3)+(s>=6)],
+['range',nb.has('range')&&!cnt('range')],['market',nb.has('temple')&&!cnt('temple')&&!cnt('market')],['temple',nb.has('temple')&&!cnt('temple')],
+['tower',cnt('tower')<2+Math.min(s,5)+(E.nw>2?1:0)&&tm>30],['camp',cnt('camp')<1+(s>=3)+(s>=6)],
+['range',nb.has('range')&&cnt('range')<1+(s>=4)],['house',cnt('house')<2+s&&epop>=pcap-9]];
+if(E.bt>0)E.bt--;else for(const[t,c]of plan){if(!c)continue;let d=B[t];if(d.req&&!done(d.req))continue;if(d.c.some((v,i)=>v&&!src(i)))continue;
+if(ecan(d.c)){let p=t=='tower'?eplace(t,h,E.ang,140,300,.9):t=='farm'?eplace(t,h,null,90,190):eplace(t,h,null,110,280);if(p){epay(d.c);mb(t,1,p.tx,p.ty,0,E.hm);E.fl=0}else{E.bt=8;E.fl=Math.min(8,(E.fl||0)+1)}break}
+need=d.c;saving=1;break}
+/* ฝึกชาวบ้านและทหาร */
+const wt=Math.min(20,6+Math.round(s*1.5)+(E.nw>1?2:0)),hb=bs.find(b=>b.t=='hall'&&b.bp>=1&&!b.ek);
+if(hb&&ws.length<wt&&epop<ecap&&ecan(U.worker.c)){epay(U.worker.c);hb.ek='worker';hb.et=U.worker.t}
+const amax=Math.min(60,14+s*5+E.nw*2);
+if(army.length<amax&&(!saving||army.length<4+s||thr)){
+const pc={};pu.forEach(u=>pc[u.t]=(pc[u.t]||0)+1);
+const wg={spear:1+(pc.scout||0)*.15,archer:1+(pc.spear||0)*.15,scout:.6+(pc.archer||0)*.15,crossbow:.9+(pc.spear||0)*.1,monk:army.length>=6&&army.filter(u=>u.t=='monk').length<army.length/6?.8:0,mage:.7};
+let e0=epop;
+for(const b of bs){if(b.bp<1||b.ek||b.t=='hall'||e0>=ecap)continue;
+let ks=poolU.filter(k=>U[k].b==b.t&&ecan(U[k].c)&&(wg[k]||0)>0);if(!ks.length)continue;
+let tot=ks.reduce((a,k)=>a+wg[k],0),r=Math.random()*tot,k=ks[0];for(const q of ks){r-=wg[q];if(r<=0){k=q;break}}
+epay(U[k].c);b.ek=k;b.et=U[k].t*(1.15-s*.03);e0++}}
+/* มอบงานชาวบ้าน / หนีเมื่อถูกบุก */
+if(thr)ws.forEach(u=>{if(pu.some(p=>p.t!='worker'&&D(p,u)<170)){u.jt=null;u.job=null;u.dst={x:h.x,y:h.y+50}}});
+else{const cj={};ws.forEach(u=>{if(u.jt)cj[u.jt]=(cj[u.jt]||0)+1});
+const JS={farm:0,tree:1,gold:2,stone:4,iron:5},TG={farm:200+s*20,tree:180,gold:120,stone:40+(s>=1?30:0),iron:50+s*6};
+if(need)need.forEach((v,i)=>{let j=EJ[i];if(v&&j&&TG[j]!=null)TG[j]=Math.max(TG[j],v+20)});
+const av={};for(const j in TG)av[j]=j=='farm'?done('farm')>0:ents.some(e=>e.k=='r'&&e.t==j&&e.amt>0&&D(e,h)<520);
+const sc=j=>av[j]?(TG[j]-E.r[JS[j]])/(1+(cj[j]||0)):-1e9;
+const pick=()=>{let bj=null,bx=-1e8;for(const j in TG){let x=sc(j);if(x>bx){bx=x;bj=j}}return bj};
+for(const u of ws.filter(u=>!u.jt&&!u.dst)){let j=pick();if(j){u.jt=j;u.job=null;cj[j]=(cj[j]||0)+1}}
+let mv=null,ms=60;for(const u of ws)if(u.jt&&JS[u.jt]!=null){let x=E.r[JS[u.jt]]-TG[u.jt];if(x>ms){ms=x;mv=u}}
+if(mv){let j=pick();if(j&&j!=mv.jt&&sc(j)>0){cj[mv.jt]--;mv.jt=j;mv.job=null;cj[j]=(cj[j]||0)+1}}}
+/* กองทัพ: ตั้งรับ และยกทัพเป็นระลอก */
+const free=army.filter(u=>!u.wv&&(!u.boss||E.nw>=2));
+if(E.wv){const wu=army.filter(u=>u.wv),hp=wu.reduce((a,u)=>a+u.hp,0);
+if(!wu.length||truce>0||hp<E.w0*.35){wu.forEach(u=>{u.wv=0;u.ac=0;u.tg=null;u.dst={x:E.rx+rnd(-50,50),y:E.ry+rnd(-50,50)}});E.wv=0;E.w=0}
+else wu.forEach(u=>{if(!u.tg&&!u.dst){let t=near(u,e=>e.team===0&&e.k=='b')||near(u,e=>e.team===0&&e.k=='u');if(t){u.dst={x:t.x+rnd(-30,30),y:t.y+rnd(-30,30)};u.ac=1}}})}
+else if(thr)free.forEach(u=>{if(!u.tg){u.dst={x:thr.x+rnd(-30,30),y:thr.y+rnd(-30,30)};u.ac=1}});
+else{free.forEach(u=>{if(u.ac&&!u.tg&&!u.dst){u.ac=0;u.dst={x:E.rx+rnd(-50,50),y:E.ry+rnd(-50,50)}}});
+if(atk&&E.rx!=null&&free.length>=Math.min(7+s*3,36)&&E.w>Math.max(45-s*4,20)){
+let tg=near({x:E.rx,y:E.ry},e=>e.team===0&&e.k=='b');
+if(tg){let mw=free.reduce((a,u)=>a+u.hp,0),df=pu.filter(u=>u.t!='worker'&&u.t!='builder'&&D(u,tg)<380).reduce((a,u)=>a+u.hp,0)+pb.filter(b=>b.t=='tower'&&b.bp>=1&&D(b,tg)<260).length*500;
+if(mw>=df*(1.2-s*.05)||free.length>=amax-1){free.forEach(u=>{u.wv=1;u.ac=1;u.tg=null;u.dst={x:tg.x+rnd(-40,40),y:tg.y+rnd(-40,40)}});E.wv=1;E.w0=mw;E.nw++;E.w=0;toast('⚠ ศัตรูยกทัพมาแล้ว!')}}}}
+}
+
 function sim(dt){tm+=dt;prep-=dt;truce-=dt;meters(dt);
 let tp=ents.filter(e=>e.t=='temple'&&e.team===0&&e.bp>=1).length+ents.filter(e=>e.t=='shrine'&&e.team===0&&e.bp>=1).length*1.2,mk2=ents.filter(e=>e.t=='market'&&e.team===0&&e.bp>=1).length;
 mana=Math.min(MC,mana+dt*(.25+tp*.8)*MR);res[2]+=dt*(mk2*1.2+(pact&&truce>0?3:0));
