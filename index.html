@@ -27,7 +27,7 @@ button.off{opacity:.4}button.on{font-weight:700}button small{display:block;font-
 .hint span{padding:4px 10px;background:#0000003a;border-radius:20px;opacity:.9}
 kbd{font:inherit;font-weight:700;color:var(--gold2);margin-right:3px}
 @media(max-width:760px){.pi{flex-basis:120px}.pgl{flex-basis:100%;padding:0}.pg{flex-wrap:wrap}}
-#ms{position:fixed;top:70px;left:50%;transform:translateX(-50%);padding:8px 18px;opacity:0;transition:opacity .3s;pointer-events:none;isolation:isolate}
+#ms{position:fixed;top:104px;left:50%;transform:translateX(-50%);padding:8px 18px;opacity:0;transition:opacity .3s;pointer-events:none;isolation:isolate}
 #prep{position:fixed;top:48px;right:10px;padding:8px 14px;display:none;isolation:isolate}
 #md{position:fixed;inset:0;display:none;place-items:center}#md>div{position:relative;isolation:isolate;max-width:520px;width:92%;max-height:86%;overflow:auto;padding:26px 30px}#md button{margin:3px}
 h2{margin:0 0 8px}
@@ -169,7 +169,7 @@ img.i{object-fit:contain;width:22px;height:22px;vertical-align:middle;margin-rig
 #lg{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:rgba(8,5,2,.95)}.lgb{width:min(92vw,360px);display:flex;flex-direction:column;gap:10px;padding:22px;background:linear-gradient(180deg,var(--pnl),var(--pnl2));border:2px solid var(--gold);border-radius:14px}.lgb h2{margin:0;color:var(--gold2)}.lgb input{padding:10px;border-radius:8px;border:1px solid #d4a44666;background:#0006;color:inherit;font:inherit}.lgb button{margin:0;padding:9px;border:1px solid var(--gold);border-radius:9px;background:#00000050}.lgb a{font-size:12px;opacity:.7;cursor:pointer;text-align:center}#lgm{min-height:18px;font-size:13px;color:#f99}#acc{position:fixed;top:2px;left:50%;transform:translateX(-50%);z-index:51;font-size:11px;opacity:.85;display:flex;gap:6px;align-items:center}#acc button{padding:1px 8px;font-size:11px;border:1px solid var(--gold);border-radius:8px;background:#000a}
 </style></head><body>
 <canvas id="c"></canvas>
-<div id="top"><span id="r"></span><button onclick="dipUI()">🤝 เจรจา [T]</button><button onclick="ally(0)" id="al0">👑 งำเมือง 150</button><button onclick="ally(1)" id="al1">👑 รามคำแหง 150</button><button onclick="skillUI()">🌟 ทักษะ</button><button onclick="codexUI()">📚 สมุด</button><button onclick="zoomBy(1.2)">🔍+</button><button onclick="zoomBy(.83)">🔍−</button><button id="sq" onclick="spl('q')">⚡ ฟ้าผ่า 40 [Q]</button><button id="sw" onclick="spl('w')">💚 เยียวยา 30 [W]</button><button id="se" onclick="spl('e')">🐉 อัญเชิญนาค 70 [E]</button><button onclick="spd()" id="sd">⏩ 1x</button><button onclick="menu()">☰ เมนู</button></div>
+<div id="top"><span id="r"></span><button onclick="dipUI()">🤝 เจรจา [T]</button><button onclick="ally(0)" id="al0">👑 งำเมือง 150</button><button onclick="ally(1)" id="al1">👑 รามคำแหง 150</button><button onclick="skillUI()">🌟 ทักษะ</button><button onclick="codexUI()">📚 สมุด</button><button onclick="zoomBy(1.2)">🔍+</button><button onclick="zoomBy(.83)">🔍−</button><button id="sq" onclick="spl('q')">⚡ ฟ้าผ่า 40 [Q]</button><button id="sw" onclick="spl('w')">💚 เยียวยา 30 [W]</button><button id="se" onclick="spl('e')">🐉 อัญเชิญนาค 70 [E]</button><button id="idl" onclick="idleNext(event.shiftKey)" title="เลือกชาวบ้านว่างงาน (Shift = เลือกทั้งหมด)">👷 ว่าง 0 [.]</button><button id="ag" onclick="toggleAG()" title="ชาวบ้านใหม่และชาวบ้านที่ทรัพยากรหมดจะหางานทำเอง">🔁 เก็บเอง: เปิด [G]</button><button id="snd" onclick="AUD.toggle()" title="เปิด/ปิดเสียง">🔊 [M]</button><button onclick="spd()" id="sd">⏩ 1x</button><button onclick="menu()">☰ เมนู</button></div>
 <div id="ms"></div><div id="prep"></div>
 <div id="bot"><canvas id="mm" width="160" height="110"></canvas><div id="pn"></div></div>
 <div id="md"></div><div id="tut"></div><div id="menu"></div>
@@ -267,7 +267,7 @@ startBattle();let h=ents.find(e=>e.t=='hall'&&e.team===0);Z=.85;cam={x:h.x-W/Z/2
 mc=document.createElement('canvas');mc.width=MW*T;mc.height=MH*T;let g=mc.getContext('2d');
 paintMap(g,n);
 fog();pdt=0;mmt=0;sig='';syncSel();
-$('md').style.display='grid';$('md').innerHTML=`<div><h2>${CS.n}</h2><span class='tg'>${TAGS[CS.g]}</span><p class='st'>${CS.l}</p>${CS.story!=null?styBrief():''}<div class='sec'>ชนะได้ 4 แบบ</div><div class='wg'><div><b>⚔ การรบ</b><span>ทำลายศาลาว่าการศัตรู</span></div><div><b>🤝 การทูต</b><span>บีบให้สวามิภักดิ์</span></div><div><b>⛪ ศรัทธา</b><span>สะสมให้ครบ ${FT} แต้ม</span></div><div><b>🐫 การค้า</b><span>สะสมให้ครบ ${TG} ทอง</span></div></div><div class='sec'>วิธีควบคุม</div><div class='kg'><span>ลากเมาส์</span><span>เลือกหน่วย</span><span>คลิกขวา</span><span>สั่งเดิน / โจมตี / เก็บทรัพยากร</span><span>ชาวบ้าน</span><span>เลือกแล้วสร้างอาคาร</span><span>1–4 · A · X</span><span>จัดทัพ · บุก · หยุด</span><span>Q W E · T</span><span>เวทมนตร์ · เจรจา</span><span>ลูกศร</span><span>เลื่อนจอ</span></div><p class='note'>${tu?'📖 โหมดสอนเล่น: ศัตรูจะไม่บุกจนกว่าคุณจะพร้อม ทำตามขั้นตอนที่มุมซ้ายบน':'⏳ มีเวลา 90 วินาทีจัดทัพก่อนศัตรูบุก'}</p><div class='act'><button onclick=\"go()\">⚔ เริ่มเตรียมทัพ</button></div></div>`}
+$('md').style.display='grid';$('md').innerHTML=`<div><h2>${CS.n}</h2><span class='tg'>${TAGS[CS.g]}</span><p class='st'>${CS.l}</p>${CS.story!=null?styBrief():''}<div class='sec'>ชนะได้ 4 แบบ</div><div class='wg'><div><b>⚔ การรบ</b><span>ทำลายศาลาว่าการศัตรู</span></div><div><b>🤝 การทูต</b><span>บีบให้สวามิภักดิ์</span></div><div><b>⛪ ศรัทธา</b><span>สะสมให้ครบ ${FT} แต้ม</span></div><div><b>🐫 การค้า</b><span>สะสมให้ครบ ${TG} ทอง</span></div></div><div class='sec'>วิธีควบคุม</div><div class='kg'><span>ลากเมาส์</span><span>เลือกหน่วย</span><span>คลิกขวา</span><span>สั่งเดิน / โจมตี / เก็บทรัพยากร</span><span>ชาวบ้าน</span><span>เลือกแล้วสร้างอาคาร</span><span>1–4 · A · X</span><span>จัดทัพ · บุก · หยุด</span><span>Q W E · T</span><span>เวทมนตร์ · เจรจา</span><span>ลูกศร</span><span>เลื่อนจอ</span><span>Shift+คลิกขวา</span><span>เพิ่มจุดเดินต่อเนื่อง</span><span>Shift/Ctrl+5–9,0</span><span>บันทึกกลุ่ม (กดเลขเรียกใช้ กดสองครั้งเพื่อโฟกัส)</span><span>. (จุด)</span><span>เลือกชาวบ้านว่างงาน</span><span>G · M</span><span>เก็บอัตโนมัติ · เปิด/ปิดเสียง</span></div><p class='note'>${tu?'📖 โหมดสอนเล่น: ศัตรูจะไม่บุกจนกว่าคุณจะพร้อม ทำตามขั้นตอนที่มุมซ้ายบน':'⏳ มีเวลา 90 วินาทีจัดทัพก่อนศัตรูบุก'}</p><div class='act'><button onclick=\"go()\">⚔ เริ่มเตรียมทัพ</button></div></div>`}
 function go(){$('md').style.display='none';pause=0}
 function fog(){vis.fill(0);for(const e of ents)if(e.team===0&&(e.k=='u'||e.bp>=1)){let r=e.k=='b'?(e.t=='hall'?9:6):U[e.t].v,cx=e.x/T|0,cy=e.y/T|0;for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){if(i*i+j*j>r*r)continue;let a=cx+i,b=cy+j;if(a>=0&&b>=0&&a<MW&&b<MH){vis[b*MW+a]=1;ex[b*MW+a]=1}}}}
 const LY={r:1,b:2,u:3};let SG=null;
@@ -490,7 +490,7 @@ I=(t,x)=>`<div class="pi"><div class="pt">${t}</div><div class="ps">${x||''}</di
 CATS=[['เมือง',['hall','house','farm','market','temple','shrine','monument']],['ทหาร',['camp','range','stable','dock']],['ป้องกัน',['tower']]],
 bb=k=>bt(B[k].g+' '+B[k].n,`bd('${k}')`,B[k].c),
 bld=()=>{const used=[].concat(...CATS.map(c=>c[1])),rest=Object.keys(B).filter(k=>!used.includes(k));return CATS.map(([t,l])=>G('สร้าง: '+t,l.filter(k=>B[k]).map(bb).join(''))).join('')+G('สร้าง: อื่นๆ',rest.map(bb).join(''))};
-if(!s.length)h=I('พร้อมรบ','ยังไม่ได้เลือกหน่วยหรืออาคาร')+W(`<div class="hint"><span><kbd>ลากเมาส์</kbd> เลือกหน่วย</span><span><kbd>คลิกขวา</kbd> สั่งเดิน / โจมตี / เก็บของ</span><span><kbd>ลูกศร</kbd> เลื่อนจอ</span><span>เลือก <b>ช่างก่อสร้าง</b> เพื่อสร้างอาคาร</span></div>`);
+if(!s.length)h=I('พร้อมรบ','ยังไม่ได้เลือกหน่วยหรืออาคาร')+W(`<div class="hint"><span><kbd>ลากเมาส์</kbd> เลือกหน่วย</span><span><kbd>คลิกขวา</kbd> สั่งเดิน / โจมตี / เก็บของ</span><span><kbd>ลูกศร</kbd> เลื่อนจอ</span><span><kbd>Shift+คลิกขวา</kbd> เดินต่อเนื่อง</span><span><kbd>Shift+5–9</kbd> จัดกลุ่ม</span><span><kbd>.</kbd> ชาวบ้านว่าง</span><span>เลือก <b>ช่างก่อสร้าง</b> เพื่อสร้างอาคาร</span></div>`);
 else if(s[0].k=='b'||s[0].k=='r'){let b=s[0],d=B[b.t];
  if(b.k=='r')h=I(`${im('r_'+b.t)} ${RN[b.t]}`,`เหลือ ${b.amt}`)+W(`<div class="hint"><span>ให้ชาวบ้านคลิกขวาที่นี่เพื่อเก็บทรัพยากร</span></div>`);
  else{let a='',own=b.team===0;
@@ -1084,6 +1084,140 @@ function qsResult(i,type,r){const c=QD[i],last=i==QD.length-1,cd=CX[c.cx];
  qsShow('rs').innerHTML=h}
 
 </script><div id="lg"><div class="lgb"><h2>ล้านนา: ศึกชิงจักรวาล</h2><div style="font-size:13px;opacity:.8">เข้าสู่ระบบก่อนเล่น ความคืบหน้าจะบันทึกอัตโนมัติในบัญชีของคุณ</div><input id="lge" type="email" placeholder="อีเมล" autocomplete="email"><input id="lgp" type="password" placeholder="รหัสผ่าน (6 ตัวขึ้นไป)" autocomplete="current-password"><div id="lgm"></div><button data-s="1" id="lgi">เข้าสู่ระบบ</button><button data-s="1" id="lgr">สมัครสมาชิก</button><button data-s="1" id="lgg">เข้าสู่ระบบด้วย Google</button><a id="lgf">ลืมรหัสผ่าน?</a></div></div><div id="acc"></div>
+<script>
+/* ===== ADD-ON: เสียง / ชาวบ้านว่างงาน / เก็บอัตโนมัติ / Shift-คิวเดิน / จัดกลุ่มหน่วย / ปุ่มลัดทุกภาษาคีย์บอร์ด ===== */
+const AUD=(()=>{
+let ctx=null,mg,sg,mu,muted=false,step=0,nextT=0,mi=3,nb=null;const last={};
+try{muted=localStorage.getItem('lannaMute')=='1'}catch(e){}
+const noise=()=>{if(!nb){nb=ctx.createBuffer(1,ctx.sampleRate*.5,ctx.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}return nb};
+const tone=(f,t0,dur,type,vol,dest,f2)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+dur);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+.015);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);o.connect(g);g.connect(dest||sg);o.start(t0);o.stop(t0+dur+.05)};
+const nz=(t0,dur,vol,fq,q,dest)=>{const s=ctx.createBufferSource();s.buffer=noise();const fl=ctx.createBiquadFilter();fl.type='bandpass';fl.frequency.value=fq;fl.Q.value=q||1;const g=ctx.createGain();g.gain.setValueAtTime(vol,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+Math.min(dur,.45));s.connect(fl);fl.connect(g);g.connect(dest||sg);s.start(t0);s.stop(t0+Math.min(dur,.45)+.05)};
+const arp=(fs,t,gap,len,type,vol)=>fs.forEach((f,i)=>tone(f,t+i*gap,len,type,vol));
+const SF={
+hit:t=>{nz(t,.09,.45,900,.8);tone(140,t,.1,'triangle',.35,null,70)},
+arrow:t=>{nz(t,.12,.22,3000,2);tone(900,t,.1,'sine',.07,null,400)},
+magic:t=>{tone(600,t,.25,'sine',.18,null,1200);tone(900,t,.25,'triangle',.09)},
+q:t=>{nz(t,.4,.6,2000,.5);tone(1800,t,.3,'sawtooth',.18,null,120)},
+w:t=>arp([523,659,784,1046],t,.07,.3,'sine',.18),
+e:t=>{tone(70,t,1,'sawtooth',.45,null,40);nz(t,.45,.5,300,.7)},
+build:t=>{tone(220,t,.08,'square',.12,null,150);tone(180,t+.12,.08,'square',.12,null,120)},
+ready:t=>{tone(784,t,.2,'sine',.18);tone(1175,t+.09,.3,'sine',.16)},
+click:t=>tone(660,t,.05,'square',.05),
+alert:t=>{tone(220,t,.5,'sawtooth',.2);tone(330,t+.45,.7,'sawtooth',.2)},
+coin:t=>{tone(1319,t,.1,'square',.08);tone(1760,t+.08,.25,'square',.08)},
+bad:t=>tone(300,t,.4,'sawtooth',.16,null,120),
+err:t=>tone(160,t,.15,'square',.08),
+rank:t=>arp([523,659,784],t,.09,.25,'triangle',.2),
+win:t=>arp([523,659,784,1046,1319],t,.13,.5,'triangle',.22),
+lose:t=>arp([392,349,311,262],t,.28,.6,'sawtooth',.14)};
+const GAP={hit:.06,arrow:.07,magic:.1,click:.04,err:.2};
+const sfx=(n,x,y)=>{if(!ctx||muted||ctx.state!='running'||!SF[n])return;
+ if(x!=null&&typeof cam!='undefined'&&cam&&(x<cam.x-120||x>cam.x+W/Z+120||y<cam.y-120||y>cam.y+H/Z+120))return;
+ const now=ctx.currentTime;if(now-(last[n]||0)<(GAP[n]||.03))return;last[n]=now;try{SF[n](now+.005)}catch(e){}};
+const SC5=[261.6,293.7,329.6,392,440,523.3,587.3,659.3,784,880];
+const sched=()=>{if(!ctx||muted||ctx.state!='running')return;const now=ctx.currentTime;if(nextT<now)nextT=now+.05;
+ const battle=typeof eAI!='undefined'&&eAI&&eAI.wv,beat=battle?.34:.58;
+ while(nextT<now+1.2){const t=nextT;
+  if(step%8==0){tone(65.4,t,beat*8,'sine',.4,mu);tone(98,t,beat*8,'sine',.22,mu)}
+  if(step%2==0||Math.random()<.3){if(Math.random()<.78){mi=Math.max(0,Math.min(9,mi+[-2,-1,-1,0,1,1,2][Math.random()*7|0]));tone(SC5[mi],t,beat*2.4,'triangle',.28,mu);if(Math.random()<.25)tone(SC5[mi]*2,t+beat*.5,beat*1.2,'sine',.1,mu)}}
+  if(battle&&step%2==0){tone(90,t,.2,'sine',.7,mu,45);nz(t,.08,.2,200,1,mu)}
+  step++;nextT+=beat}};
+const btn=()=>{const b=document.getElementById('snd');if(b)b.textContent=(muted?'🔇':'🔊')+' [M]'};
+const init=()=>{if(ctx){if(ctx.state=='suspended'&&!muted)ctx.resume();return}
+ try{ctx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return}
+ mg=ctx.createGain();mg.gain.value=muted?0:1;mg.connect(ctx.destination);
+ sg=ctx.createGain();sg.gain.value=.5;sg.connect(mg);mu=ctx.createGain();mu.gain.value=.2;mu.connect(mg);
+ setInterval(sched,250);btn()};
+const toggle=()=>{init();muted=!muted;try{localStorage.setItem('lannaMute',muted?'1':'0')}catch(e){}if(mg)mg.gain.value=muted?0:1;btn();if(typeof toast=='function')toast(muted?'🔇 ปิดเสียงแล้ว':'🔊 เปิดเสียงแล้ว')};
+document.addEventListener('visibilitychange',()=>{if(!ctx)return;if(document.hidden)ctx.suspend();else if(!muted)ctx.resume()});
+['pointerdown','keydown'].forEach(ev=>addEventListener(ev,init,{once:false,passive:true}));
+setTimeout(btn,0);
+return{sfx,toggle,init,btn}})();
+
+/* ---- เชื่อมเสียงเข้ากับเหตุการณ์เกม ---- */
+{const _hit=hit;hit=function(a,t,d){_hit(a,t,d);try{if(a.k=='b'||U[a.t].r>60)AUD.sfx(a.t=='mage'?'magic':'arrow',a.x,a.y);else AUD.sfx('hit',t.x,t.y)}catch(e){}};
+ const _cast=cast;cast=function(k,w){const m0=mana;_cast(k,w);if(mana<m0)AUD.sfx(k,w.x,w.y)};
+ const _toast=toast;toast=function(t){_toast(t);try{t=String(t);
+  if(t.includes('สร้างเสร็จ'))AUD.sfx('build');
+  else if(t.includes('ยกทัพมาแล้ว'))AUD.sfx('alert');
+  else if(t.includes('เลื่อนยศ')||t.includes('ยอดฝีมือ'))AUD.sfx('rank');
+  else if(t.includes('คาราวานกลับมา'))AUD.sfx('coin');
+  else if(t.includes('ปล้น')||t.includes('ผิดสัญญา'))AUD.sfx('bad');
+  else if(t.includes('ไม่พอ')||t.includes('ไม่ได้')||t.includes('ประชากรเต็ม'))AUD.sfx('err');
+  else if(t.includes('ยึดอาคาร'))AUD.sfx('rank')}catch(e){}};
+ // เพิ่มค่าคงที่ของ toast ให้ใช้ toast.h ได้เหมือนเดิม
+ const _tr=tr;tr=function(k){const b=sel[0],n=b&&b.q?b.q.length:0;_tr(k);if(b&&b.q&&b.q.length>n)AUD.sfx('click')};
+ const _bupd=bupd;bupd=function(b,dt){const n=b.q?b.q.length:0;_bupd(b,dt);if(b.team===0&&b.q&&b.q.length<n)AUD.sfx('ready',b.x,b.y)};
+ const _end=end;end=function(w,m,ty){const was=ended;_end(w,m,ty);if(!was&&ended)AUD.sfx(w?'win':'lose')};}
+
+/* ---- ชาวบ้านว่างงาน + เก็บทรัพยากรอัตโนมัติ ---- */
+let AG=true,idleI=-1,gcd=0;const CG={},CGt={};
+const isIdle=u=>u&&u.k=='u'&&u.team===0&&u.t=='worker'&&u.hp>0&&!u.jt&&!u.build&&!u.cap&&!u.dst&&!u.tg&&!(u.wq&&u.wq.length);
+function idleNext(all){const l=ents.filter(isIdle);if(!l.length){toast('ไม่มีชาวบ้านว่างงาน');return}
+ if(all)sel=l;else{idleI=(idleI+1)%l.length;sel=[l[idleI]]}
+ const u=sel[0];cam.x=u.x-W/Z/2;cam.y=u.y-H/Z/2;syncSel();if(all)toast('เลือกชาวบ้านว่างงาน '+l.length+' คน')}
+function toggleAG(){AG=!AG;toast(AG?'🔁 ชาวบ้านจะหางานเองเมื่อว่าง':'⏸ ปิดการเก็บอัตโนมัติ');hudAddon()}
+function hudAddon(){const i=document.getElementById('idl'),a=document.getElementById('ag');
+ if(i&&ents){const n=ents.filter(isIdle).length;i.textContent='👷 ว่าง '+n+' [.]';i.classList.toggle('off',!n)}
+ if(a)a.textContent='🔁 เก็บเอง: '+(AG?'เปิด':'ปิด')+' [G]'}
+function autoJob(u){const hall=ents.find(e=>e.t=='hall'&&e.team===0&&e.bp>=1);if(!hall)return;
+ const cnt={};for(const e of ents)if(e.k=='u'&&e.team===0&&e.jt)cnt[e.jt]=(cnt[e.jt]||0)+1;
+ const O=[['farm',0,350],['tree',1,350],['gold',2,200],['stone',4,80],['iron',5,40]];let best=null,bs=1e9;
+ for(const[j,i,tg]of O){let ok;
+  if(j=='farm')ok=ents.some(e=>e.t=='farm'&&e.team===0&&e.bp>=1&&D(u,e)<480);
+  else{const r=near(u,e=>e.k=='r'&&e.t==j&&e.amt>0&&ex[(e.y/T|0)*MW+(e.x/T|0)]);ok=r&&D(u,r)<480}
+  if(!ok)continue;let sc=(res[i]+35*(cnt[j]||0))/tg;if(u.lj==j)sc*=.7;if(sc<bs){bs=sc;best=j}}
+ if(best){u.jt=best;u.job=null;u.lj=best}}
+function addonTick(dt){if((gcd-=dt)>0)return;gcd=.8;
+ for(const u of ents){if(u.k!='u'||u.team!==0||u.t!='worker')continue;
+  if(u._s===undefined){u._s=1;u.auto=(AG&&tm>3&&tut<0)?1:0}
+  if(u.jt){u.auto=1;u.lj=u.jt;continue}
+  if(AG&&tut<0&&u.auto&&isIdle(u))autoJob(u)}}
+{const _sim=sim;sim=function(dt){_sim(dt);try{addonTick(dt)}catch(e){console.error(e)}};
+ const _hud=hud;hud=function(){_hud();try{hudAddon()}catch(e){}};
+ const _init=init;init=function(n,tu){_init(n,tu);for(const k in CG)delete CG[k];gcd=0;idleI=-1};}
+
+/* ---- Shift + คลิกขวา = เพิ่มจุดเดินต่อเนื่อง ---- */
+{const _upd=upd;upd=function(u,dt){_upd(u,dt);if(u.team===0&&u.wq&&u.wq.length&&!u.dst&&!u.tg&&!u.jt)u.dst=u.wq.shift()};
+ const _order=order;order=function(us,tx,ty,ac){(us||[]).forEach(u=>{if(u.k=='u'){u.wq=null;u.auto=0}});_order(us,tx,ty,ac)};
+ const _stp=stp;stp=function(){sel.forEach(u=>{if(u.k=='u'){u.wq=null;u.auto=0}});_stp()};
+ const _cm=cv.oncontextmenu;
+ cv.oncontextmenu=function(e){
+  if(!mode&&sel.length&&sel[0].k=='u'&&sel[0].team===0){
+   const w=wp(e),t=pick(w,1),us=sel.filter(u=>u.k=='u'&&u.team===0);
+   if(e.shiftKey&&!t&&us.length){e.preventDefault();
+    us.forEach(u=>{const p={x:w.x+rnd(-14,14),y:w.y+rnd(-14,14)};
+     if(u.dst||(u.wq&&u.wq.length)){(u.wq=u.wq||[]).push(p)}
+     else{u.tg=null;u.jt=null;u.build=null;u.cap=null;u.ac=0;u.ord=0;u.auto=0;u.dst=p}});
+    toast('➕ เพิ่มจุดเดิน (Shift+คลิกขวา)');return}
+   if(!e.shiftKey)us.forEach(u=>{u.wq=null})}
+  return _cm.call(this,e)};
+ const _draw=draw;draw=function(){_draw();try{
+  X.save();X.setTransform(Z,0,0,Z,0,0);X.lineWidth=1.5;X.setLineDash([6,5]);X.strokeStyle='rgba(255,230,120,.75)';X.fillStyle='rgba(255,230,120,.9)';
+  let n=0;for(const u of sel){if(u.k!='u'||!u.dst||!u.wq||!u.wq.length)continue;if(++n>8)break;
+   X.beginPath();X.moveTo(u.x-cam.x,u.y-cam.y);X.lineTo(u.dst.x-cam.x,u.dst.y-cam.y);let px=u.dst.x,py=u.dst.y;
+   for(const p of u.wq){X.lineTo(p.x-cam.x,p.y-cam.y);px=p.x;py=p.y}X.stroke();
+   for(const p of[u.dst,...u.wq]){X.beginPath();X.arc(p.x-cam.x,p.y-cam.y,3,0,7);X.fill()}}
+  X.restore()}catch(e){X.restore&&0}}}
+
+/* ---- ปุ่มลัด (ใช้ตำแหน่งปุ่มจริง ไม่ขึ้นกับภาษาคีย์บอร์ด) + จัดกลุ่มหน่วย ---- */
+const kn=e=>{const c=e.code||'';if(/^Key[A-Z]$/.test(c))return c.slice(3).toLowerCase();if(/^Digit\d$/.test(c))return c.slice(5);if(c=='Period')return'.';return(e.key||'').toLowerCase()};
+onkeydown=e=>{if(e.target&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;const k=kn(e);keys[k]=1;if(pause)return;
+ const mod=e.ctrlKey||e.metaKey,grp='567890'.includes(k)&&k.length==1;
+ if(grp){if(mod||e.shiftKey){e.preventDefault();const g=sel.filter(o=>o.team===0&&o.k=='u');if(!g.length){toast('เลือกหน่วยก่อนจัดกลุ่ม');return}CG[k]=g.slice();toast('📌 บันทึกกลุ่ม '+k+' ('+g.length+' หน่วย)');return}
+  const g=(CG[k]||[]).filter(o=>o.hp>0&&ents.includes(o));if(!g.length){toast('กลุ่ม '+k+' ว่าง (Shift/Ctrl+'+k+' เพื่อบันทึก)');return}
+  CG[k]=g;sel=g.slice();const now=performance.now();
+  if(CGt[k]&&now-CGt[k]<400){const cx=g.reduce((s,o)=>s+o.x,0)/g.length,cy=g.reduce((s,o)=>s+o.y,0)/g.length;cam.x=cx-W/Z/2;cam.y=cy-H/Z/2}
+  CGt[k]=now;syncSel();return}
+ if(mod)return;
+ if(k=='escape')mode=null;if(k.length==1&&'1234'.includes(k))fmt(+k-1);
+ if(k=='x')stp();if(k=='a')am();if(k.length==1&&'qwe'.includes(k))spl(k);if(k=='t')dipUI();
+ if(k=='.'){e.preventDefault();idleNext(e.shiftKey)}if(k=='g')toggleAG();if(k=='m')AUD.toggle()};
+onkeyup=e=>{delete keys[kn(e)]};
+addEventListener('blur',()=>{for(const k in keys)delete keys[k]});
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.code=='KeyS'&&(e.key||'').toLowerCase()!='s'){e.preventDefault();if(typeof doSave=='function')doSave('m')}});
+
+</script>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import{getAnalytics}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
