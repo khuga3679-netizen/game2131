@@ -181,7 +181,7 @@ const D=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),rnd=(a,b)=>a+Math.random()*(b-a);
 const U={
 worker:{n:'ชาวบ้าน',g:'👨‍🌾',c:[50,0,0,0],hp:40,a:4,r:22,s:1.1,v:6,t:8,b:'hall'},
 spear:{n:'ทหารราบ',g:'🗡️',c:[60,25,10,0],hp:100,a:9,r:24,s:1.1,v:6,t:10,b:'camp'},
-scout:{n:'สอดแนม',g:'🏇',c:[40,0,30,0],hp:45,a:4,r:24,s:2.4,v:12,t:9,b:'camp'},
+scout:{n:'ทหารม้า',g:'🏇',c:[60,0,50,0],hp:95,a:10,r:24,s:2.4,v:12,t:11,b:'camp'},
 archer:{n:'พลธนู',g:'🏹',c:[50,40,0,0],hp:55,a:8,r:130,s:1,v:7,t:10,b:'range'},
 boat:{n:'ทหารเรือ',g:'🚣',c:[0,90,40,0],hp:120,a:10,r:140,s:1.4,v:8,t:14,b:'dock',sea:1},
 monk:{n:'นักพรตเยียวยา',g:'🧙',c:[60,0,60,0],hp:50,a:2,r:120,s:1,v:7,t:12,b:'temple',heal:1},
@@ -197,7 +197,8 @@ dock:{n:'ท่าเรือ',g:'⚓',sz:2,hp:500,c:[0,120,20,0],t:18,coast:1}
 market:{n:'ตลาด',g:'🏪',sz:2,hp:450,c:[0,120,40,0],t:15},
 temple:{n:'วัดศักดิ์สิทธิ์',g:'🛕',sz:2,hp:700,c:[0,150,120,0],t:24},
 tower:{n:'หอรบ',g:'🗼',sz:1,hp:500,c:[0,80,40,0],t:14,atk:14}};
-const CT={spearscout:1.8,spearele:1.5,archerspear:1.3,elearcher:1.5,scoutarcher:1.4,boatarcher:1.2};
+/* เป่ายิ้งฉุบ: ทหารราบ > ทหารม้า > พลธนู > ทหารราบ */
+const CT={spearscout:2,scoutspear:.6,scoutarcher:2.3,archerscout:.55,archerspear:1.6,speararcher:.8,spearele:1.5,elearcher:1.5,boatarcher:1.2};
 const S=[];
 let st,res,ents,sel,cam,map,ex,vis,fx,tm,prep,truce,rel,pact,mana,gs=1,pause=1,eAI,mode,idc,price,mc,F=0,car,pop,cap,mx=0,my=0,dr=null,keys={},lp,lt=0,fgt=0,pdt=0,sig='',mmt=0,prc=0;
 const uri=(b,w=64,h=64,p='xMidYMid')=>'data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${w} ${h}' width='${w*2}' height='${h*2}' preserveAspectRatio='${p}'>${b}</svg>`).replace(/'/g,'%27');
@@ -215,7 +216,7 @@ const CTM={tree:1,gold:2,farm:0,fish:0,stone:4,iron:5,silk:6,spice:7},RN={tree:'
 U.builder={n:'ช่างก่อสร้าง',c:[60,20,0,0],hp:50,a:3,r:22,s:1.1,v:6,t:9,b:'hall'};
 B.depot={n:'ยุ้งฉางคลัง',sz:2,hp:400,c:[0,80,0,0,10],t:10,req:'hall'};B.forge={n:'โรงตีเหล็ก',sz:2,hp:600,c:[0,120,30,0,40,20],t:20,req:'camp'};B.monument={n:'พระบรมธาตุพญานาค',sz:3,hp:1200,c:[0,300,500,0,300,0,100,100],t:60,req:'temple'};
 B.hall.c=[0,300,300,0,120];B.camp.req='house';B.camp.c=[0,100,20,0,10];B.range.req='camp';B.stable.req='forge';B.stable.c=[0,140,60,0,40,30];B.market.req='house';B.dock.req='market';B.temple.req='market';B.temple.c=[0,150,120,0,40,0,20];B.tower.req='camp';B.tower.c=[0,80,40,0,30];
-U.spear.c=[60,25,10,0,0,6];U.archer.c=[50,40,0,0,0,4];U.boat.c=[0,90,40,0,0,10];
+U.spear.c=[60,25,10,0,0,6];U.scout.c=[60,0,50,0,0,3];U.archer.c=[50,40,0,0,0,4];U.boat.c=[0,90,40,0,0,10];
 IC.push('','','','');
 reg('r_stone',`<path d='M4 56L14 32L30 26L42 36L60 56Z' fill='#9a9a9a' stroke='#444' stroke-width='2'/><path d='M30 26L36 56M14 32L22 56' stroke='#666'/><path d='M40 30L50 22L58 40Z' fill='#bbb' stroke='#444'/>`);
 reg('r_fish',`<ellipse cx='32' cy='40' rx='28' ry='16' fill='#2f78a8' stroke='#144' stroke-width='2'/><path d='M16 38q8-8 16 0q-8 8-16 0M18 38l-6-5v10z' fill='#fa4'/><path d='M36 46q8-8 16 0q-8 8-16 0M38 46l-6-5v10z' fill='#f86'/>`);
@@ -273,10 +274,39 @@ const LY={r:1,b:2,u:3};let SG=null;
 function bsg(){SG=new Map();for(const e of ents){if(e.k=='u'||e.t=='farm')continue;let h=e.k=='b'?e.sz/2+4:(e.sz||26)*.3+5;let x0=Math.floor((e.x-h)/T),x1=Math.floor((e.x+h)/T),y0=Math.floor((e.y-h)/T),y1=Math.floor((e.y+h)/T);for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){let k=y*MW+x,l=SG.get(k);if(!l)SG.set(k,l=[]);l.push(e)}}}
 function ins(e,x,y){if(e.k=='b'){let h=e.sz/2+4;return Math.abs(x-e.x)<h&&Math.abs(y-e.y)<h}let r=(e.sz||26)*.3+5;return(x-e.x)**2+(y-e.y)**2<r*r}
 function ok(u,x,y){let a=x/T|0,b=y/T|0;if(a<0||b<0||a>=MW||b>=MH)return 0;if(U[u.t].sea)return map[b*MW+a]==2;if(map[b*MW+a]==2)return 0;let l=SG&&SG.get(b*MW+a);if(l)for(const e of l)if(e.hp!==0&&ins(e,x,y)&&!ins(e,u.x,u.y))return 0;return 1}
-function step(u,tx,ty,dt){let d=U[u.t],a=Math.atan2(ty-u.y,tx-u.x),sp=Math.min(d.s*60*dt*(u.fm==3?1.15:1)*tmul(u),Math.hypot(tx-u.x,ty-u.y));
-let sd=u.sd||1;for(const da of[0,.5*sd,-.5*sd,1,-1,1.6*sd,-1.6*sd,2.3,-2.3]){let nx=u.x+Math.cos(a+da)*sp,ny=u.y+Math.sin(a+da)*sp;if(ok(u,nx,ny)){u.x=nx;u.y=ny;u.stk=0;return}}u.stk=(u.stk||0)+dt;u.sd=-sd;if(u.stk>1.5&&u.dst&&!u.tg&&!u.jt&&!u.build&&!u.cap){u.dst=null;u.stk=0}}
+function stepRaw(u,tx,ty,dt){let d=U[u.t],a=Math.atan2(ty-u.y,tx-u.x),sp=Math.min(d.s*60*dt*(u.fm==3?1.15:1)*tmul(u),Math.hypot(tx-u.x,ty-u.y));
+let sd=u.sd||1;for(const da of[0,.5*sd,-.5*sd,1,-1,1.6*sd,-1.6*sd,2.3,-2.3]){let nx=u.x+Math.cos(a+da)*sp,ny=u.y+Math.sin(a+da)*sp;if(ok(u,nx,ny)){u.x=nx;u.y=ny;u.stk=0;return 1}}u.stk=(u.stk||0)+dt;u.sd=-sd;if(u.stk>1.5&&u.dst&&!u.tg&&!u.jt&&!u.build&&!u.cap){u.dst=null;u.stk=0}return 0}
+/* ===== หาทางเดินอ้อมสิ่งกีดขวาง (A*) ===== */
+function pblk(sea,a,b){if(a<0||b<0||a>=MW||b>=MH)return 1;let w=map[b*MW+a]==2;if(sea)return w?0:1;if(w)return 1;let l=SG&&SG.get(b*MW+a);if(l){let cx=a*T+T/2,cy=b*T+T/2;for(const e of l)if(e.hp!==0&&ins(e,cx,cy))return 1}return 0}
+function pfree(sea,x,y){return !pblk(sea,x/T|0,y/T|0)&&!(SG&&(SG.get((y/T|0)*MW+(x/T|0))||[]).some(e=>e.hp!==0&&ins(e,x,y)))}
+function findPath(u,tx,ty){
+ const sea=!!U[u.t].sea,cl=(v,m)=>Math.max(0,Math.min(m-1,v)),sx=cl(u.x/T|0,MW),sy=cl(u.y/T|0,MH),gx=cl(tx/T|0,MW),gy=cl(ty/T|0,MH),N=MW*MH;
+ if(sx==gx&&sy==gy)return null;
+ const g=new Float32Array(N).fill(1e9),par=new Int32Array(N).fill(-1),closed=new Uint8Array(N),hf=(a,b)=>{let dx=Math.abs(a-gx),dy=Math.abs(b-gy);return Math.max(dx,dy)+.414*Math.min(dx,dy)};
+ const open=[],push=(k,f)=>{open.push([f,k]);let i=open.length-1;while(i>0){let p=(i-1)>>1;if(open[p][0]<=open[i][0])break;[open[p],open[i]]=[open[i],open[p]];i=p}},
+  pop=()=>{let r=open[0],l=open.pop();if(open.length){open[0]=l;let i=0;for(;;){let a=2*i+1,b=a+1,m=i;if(a<open.length&&open[a][0]<open[m][0])m=a;if(b<open.length&&open[b][0]<open[m][0])m=b;if(m==i)break;[open[m],open[i]]=[open[i],open[m]];i=m}}return r};
+ const s0=sy*MW+sx,goal=gy*MW+gx;g[s0]=0;push(s0,hf(sx,sy));let best=s0,bh=hf(sx,sy),found=0;
+ while(open.length){const[,k]=pop();if(closed[k])continue;closed[k]=1;if(k==goal){found=1;best=k;break}
+  const cx=k%MW,cy=k/MW|0,h=hf(cx,cy);if(h<bh){bh=h;best=k}
+  for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const nx=cx+dx,ny=cy+dy;if(nx<0||ny<0||nx>=MW||ny>=MH)continue;const nk=ny*MW+nx;if(closed[nk])continue;
+   if(nk!=goal&&pblk(sea,nx,ny))continue;if(dx&&dy&&(pblk(sea,cx+dx,cy)||pblk(sea,cx,cy+dy)))continue;
+   const ng=g[k]+(dx&&dy?1.414:1);if(ng<g[nk]){g[nk]=ng;par[nk]=k;push(nk,ng+hf(nx,ny))}}}
+ let ks=[];for(let k=best;k!=-1&&k!=s0;k=par[k])ks.push(k);ks.reverse();
+ if(found&&ks.length&&pblk(sea,gx,gy))ks.pop();
+ let pts=ks.map(k=>({x:(k%MW)*T+T/2,y:(k/MW|0)*T+T/2}));if(!pts.length)return null;
+ const los=(a,b)=>{let d=Math.hypot(b.x-a.x,b.y-a.y),n=Math.ceil(d/10);for(let i=1;i<=n;i++){let x=a.x+(b.x-a.x)*i/n,y=a.y+(b.y-a.y)*i/n;if(!pfree(sea,x,y))return 0}return 1};
+ let out=[],cur={x:u.x,y:u.y},i=0;while(i<pts.length){let j=pts.length-1;while(j>i&&!los(cur,pts[j]))j--;out.push(pts[j]);cur=pts[j];i=j+1}
+ return out}
+function step(u,tx,ty,dt){
+ let key=(tx/T|0)+','+(ty/T|0);if(u.pth&&u.pth.k!=key)u.pth=null;u.pc=(u.pc||0)-dt;
+ if(u.pth){let w=u.pth.p[0];while(w&&Math.hypot(w.x-u.x,w.y-u.y)<T*.4){u.pth.p.shift();w=u.pth.p[0]}
+  if(w){if(stepRaw(u,w.x,w.y,dt)){u.pa=0;return 1}u.pth=null}else u.pth=null}
+ let ds=Math.hypot(tx-u.x,ty-u.y),mv=stepRaw(u,tx,ty,dt);
+ if(u.pd==null||ds<u.pd-6){u.pd=ds;u.pa=0}else u.pa=(u.pa||0)+dt;
+ if(ds>T*1.3&&(!mv||u.pa>.6)&&u.pc<=0){u.pc=.8;u.pa=0;u.pd=ds;let p=findPath(u,tx,ty);if(p&&p.length){u.pth={k:key,p};u.stk=0}}
+ return mv}
 function seek(u,rad){if(truce>0)return null;let b=null,bd=1e9;for(const e of ents){if(e.k=='r'||e.team===u.team||e.hp<=0)continue;if(e.team===1&&u.team===0&&!see(e.x,e.y))continue;if(e.k=='u'&&map[(e.y/T|0)*MW+(e.x/T|0)]==4&&D(u,e)>130)continue;let d=D(u,e)-(e.sz||0)/2;if(d>rad)continue;d+=e.k=='b'?80:0;if(d<bd){bd=d;b=e}}return b}
-function hit(a,t,dmg){let dm=dmg||(a.k=='u'?U[a.t].a:B[a.t].atk);if(a.fm==1)dm*=1.3;if(t.k=='b'&&a.k=='u'&&U[a.t].big)dm*=2;dm*=CT[a.t+t.t]||1;
+function hit(a,t,dmg){let dm=dmg||(a.k=='u'?U[a.t].a:B[a.t].atk);if(a.fm==1)dm*=1.3;if(t.k=='b'&&a.k=='u'&&U[a.t].big)dm*=2;dm*=CT[a.t+t.t]||1;if(t.k=='b'&&a.t=='scout')dm*=.4;
 
 dm*=t.fm==0?.75:t.fm==2?.85:t.fm==3?.95:1;a.af=performance.now()+300;dm*=tdm(a,t);if(a.k=='u')dm*=1+(a.rk||0)*.25;t.hp-=dm;if(t.hp<=0&&!t.dd&&a.k=='u'){t.dd=1;a.kills=(a.kills||0)+1;let r=a.kills>=(sk(0,2)?5:8)?2:a.kills>=(sk(0,2)?2:3)?1:0;if(r>(a.rk||0)){a.rk=r;a.mx*=1.25;a.hp=a.mx;if(a.team===0)toast(r==2?'⭐⭐ หน่วยกลายเป็นยอดฝีมือ!':'⭐ หน่วยเลื่อนยศ')}}
 if(a.k=='b'||U[a.t].r>60){fx.push({k:'l',x:a.x,y:a.y,x2:t.x,y2:t.y,t:.15,c:a.team?'#f66':'#ff8'});if(a.t=='mage')fxs('mg',t.x,t.y,.5,.5)}else if(Math.random()<.6)fxs('sl',t.x,t.y-10,.5,.35);}
@@ -424,6 +454,7 @@ if(!ex[(cy/T|0)*MW+(cx/T|0)])return 0;
 for(const e of ents){if(e.k=='u')continue;let g=(e.sz||26)/2+s*T/2+(e.k=='r'?T*.75:2);if(Math.abs(e.x-cx)<g&&Math.abs(e.y-cy)<g)return 0}
 if(t=='hall')return!ents.some(e=>e.t=='hall'&&Math.hypot(e.x-cx,e.y-cy)<450);return ents.some(e=>e.k=='b'&&e.team===0&&Math.hypot(e.x-cx,e.y-cy)<560)}
 const gt=w=>{let s=B[mode.p].sz;return{tx:Math.floor(w.x/T-s/2+.5),ty:Math.floor(w.y/T-s/2+.5)}};
+function bcmd(p){let bs=sel.filter(u=>u.k=='u'&&u.t=='builder');if(!bs.length||!p||p.k!='b'||p.team!==0||!(p.bp<1||p.hp<p.mx-1))return 0;bs.forEach(u=>{u.build=p;u.cap=null;u.tg=null;u.jt=null;u.dst=null});toast(p.bp<1?'🔨 ช่างไปก่อสร้าง':'🔧 ช่างไปซ่อมแซม');return 1}
 function doPlace(w){let{tx,ty}=gt(w),t=mode.p;if(!okPlace(t,tx,ty)){toast('วางตรงนี้ไม่ได้');return}if(!can(B[t].c)){toast('ทรัพยากรไม่พอ');mode=null;return}pay(B[t].c);let nb=mb(t,0,tx,ty,0);sel.filter(u=>u.t=='builder').forEach(u=>{u.build=nb;u.cap=null;u.tg=null;u.jt=null;u.dst=null});mode=null}
 let shk=0;const shake=a=>{shk=Math.max(shk,a)};
 (function shl(){shk*=.88;cv.style.transform=shk>.5?`translate(${((Math.random()-.5)*shk).toFixed(1)}px,${((Math.random()-.5)*shk).toFixed(1)}px)`:'';requestAnimationFrame(shl)})();
@@ -436,7 +467,7 @@ function pick(w,any){let b=null,bd=1e9;for(const e of ents){if(any?(e.team===1&&
 const wp=e=>({x:e.clientX/Z+cam.x,y:e.clientY/Z+cam.y});
 cv.onmousedown=e=>{if(e.button)return;let w=wp(e);if(mode){if(mode.p)doPlace(w);else if(mode.s)cast(mode.s,w);else if(mode.sw){let b=mode.sw;mode=null;if(b.hp>0&&!(b.sw>0)){b.sw=150;shake(22);fxs('tp',w.x,w.y,2.2,1.2);for(const e of ents)if(e.team!==0&&e.k!='r'&&D(e,w)<175)e.hp-=700;if(truce>0){truce=0;rel=Math.max(0,rel-40)}toast('🌊 พิโรธพญานาค!')}}else if(mode.am){order(sel.filter(u=>u.k=='u'),w.x,w.y,1);mode=null}return}dr={x:e.clientX,y:e.clientY}};
 onmouseup=e=>{if(!dr||e.button)return;let x0=dr.x,y0=dr.y,x1=e.clientX,y1=e.clientY;dr=null;
-if(Math.abs(x1-x0)+Math.abs(y1-y0)<6){let p=pick({x:x1/Z+cam.x,y:y1/Z+cam.y},0);sel=p?[p]:[];if(p&&p===lp&&e.timeStamp-lt<350&&p.k=='u')sel=ents.filter(o=>o.team===0&&o.t==p.t&&o.x>cam.x&&o.x<cam.x+W/Z&&o.y>cam.y&&o.y<cam.y+H/Z);lp=p;lt=e.timeStamp}
+if(Math.abs(x1-x0)+Math.abs(y1-y0)<6){let p=pick({x:x1/Z+cam.x,y:y1/Z+cam.y},0);if(bcmd(p)){lp=null;syncSel();return}sel=p?[p]:[];if(p&&p===lp&&e.timeStamp-lt<350&&p.k=='u')sel=ents.filter(o=>o.team===0&&o.t==p.t&&o.x>cam.x&&o.x<cam.x+W/Z&&o.y>cam.y&&o.y<cam.y+H/Z);lp=p;lt=e.timeStamp}
 else{let a=Math.min(x0,x1)/Z+cam.x,b=Math.min(y0,y1)/Z+cam.y,c=Math.max(x0,x1)/Z+cam.x,d=Math.max(y0,y1)/Z+cam.y;sel=ents.filter(o=>o.team===0&&o.k=='u'&&o.x>a&&o.x<c&&o.y>b&&o.y<d)}syncSel()};
 cv.oncontextmenu=e=>{e.preventDefault();if(mode){mode=null;return}let w=wp(e),t=pick(w,1),us=sel.filter(u=>u.k=='u');
 if(sel[0]&&sel[0].k=='b'&&sel[0].team===0){sel[0].rally={x:w.x,y:w.y};toast('ตั้งจุดรวมพล');return}if(!us.length)return;
@@ -697,7 +728,7 @@ let h=sub=='about'?`<div class='pl'><b>ล้านนา: ศึกชิงจ
 {let tp=null;const ev=t=>({clientX:t.clientX,clientY:t.clientY,preventDefault(){},button:0});
 cv.addEventListener('touchstart',e=>{e.preventDefault();let t=e.touches[0];tp={x:t.clientX,y:t.clientY,cx:cam.x,cy:cam.y,m:0,t:Date.now()}},{passive:false});
 cv.addEventListener('touchmove',e=>{e.preventDefault();if(!tp)return;if(e.touches.length>1){tp.m=1;pinch2(e);return}let t=e.touches[0],dx=t.clientX-tp.x,dy=t.clientY-tp.y;if(Math.abs(dx)+Math.abs(dy)>12)tp.m=1;if(tp.m){cam.x=tp.cx-dx/Z;cam.y=tp.cy-dy/Z}},{passive:false});
-cv.addEventListener('touchend',e=>{e.preventDefault();pz.d=0;if(!tp||tp.m){tp=null;return}let p=tp;tp=null;if(pause)return;let w={x:p.x/Z+cam.x,y:p.y/Z+cam.y},o=ev({clientX:p.x,clientY:p.y});if(mode){cv.onmousedown(o);return}let q=pick(w,0);if(q){sel=[q];syncSel()}else if(sel.length&&sel[0].team===0)cv.oncontextmenu(o);else{sel=[];syncSel()}},{passive:false})}
+cv.addEventListener('touchend',e=>{e.preventDefault();pz.d=0;if(!tp||tp.m){tp=null;return}let p=tp;tp=null;if(pause)return;let w={x:p.x/Z+cam.x,y:p.y/Z+cam.y},o=ev({clientX:p.x,clientY:p.y});if(mode){cv.onmousedown(o);return}let q=pick(w,0);if(q){if(!bcmd(q)){sel=[q];syncSel()}}else if(sel.length&&sel[0].team===0)cv.oncontextmenu(o);else{sel=[];syncSel()}},{passive:false})}
 
 function setZoom(nz,cx,cy){let a=cx/Z+cam.x,b=cy/Z+cam.y;Z=Math.max(.4,Math.min(1.8,nz));cam.x=a-cx/Z;cam.y=b-cy/Z}
 function zoomBy(f){if(cam)setZoom(Z*f,W/2,H/2)}
