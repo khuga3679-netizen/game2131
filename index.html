@@ -174,7 +174,7 @@ img.i{object-fit:contain;width:22px;height:22px;vertical-align:middle;margin-rig
 #lg{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:rgba(8,5,2,.95)}.lgb{width:min(92vw,360px);display:flex;flex-direction:column;gap:10px;padding:22px;background:linear-gradient(180deg,var(--pnl),var(--pnl2));border:2px solid var(--gold);border-radius:14px}.lgb h2{margin:0;color:var(--gold2)}.lgb input{padding:10px;border-radius:8px;border:1px solid #d4a44666;background:#0006;color:inherit;font:inherit}.lgb button{margin:0;padding:9px;border:1px solid var(--gold);border-radius:9px;background:#00000050}.lgb a{font-size:12px;opacity:.7;cursor:pointer;text-align:center}#lgm{min-height:18px;font-size:13px;color:#f99}#acc{position:fixed;top:2px;left:50%;transform:translateX(-50%);z-index:51;font-size:11px;opacity:.85;display:flex;gap:6px;align-items:center}#acc button{padding:1px 8px;font-size:11px;border:1px solid var(--gold);border-radius:8px;background:#000a}
 </style></head><body>
 <canvas id="c"></canvas>
-<div id="top"><span id="r"></span><button onclick="dipUI()">🤝 เจรจา [T]</button><button onclick="ally(0)" id="al0">👑 งำเมือง 150</button><button onclick="ally(1)" id="al1">👑 รามคำแหง 150</button><button onclick="skillUI()">🌟 ทักษะ</button><button onclick="codexUI()">📚 สมุด</button><button onclick="zoomBy(1.2)">🔍+</button><button onclick="zoomBy(.83)">🔍−</button><button id="sq" onclick="spl('q')">⚡ ฟ้าผ่า 40 [Q]</button><button id="sw" onclick="spl('w')">💚 เยียวยา 30 [W]</button><button id="se" onclick="spl('e')">🐉 อัญเชิญนาค 70 [E]</button><button id="idl" onclick="idleNext(event.shiftKey)" title="เลือกชาวบ้านว่างงาน (Shift = เลือกทั้งหมด)">👷 ว่าง 0 [.]</button><button id="ag" onclick="toggleAG()" title="ชาวบ้านใหม่และชาวบ้านที่ทรัพยากรหมดจะหางานทำเอง">🔁 เก็บเอง: เปิด [G]</button><button id="snd" onclick="AUD.toggle()" title="เปิด/ปิดเสียง">🔊 [M]</button><button onclick="spd()" id="sd">⏩ 1x</button><button onclick="menu()">☰ เมนู</button></div>
+<div id="top"><span id="r"></span><button onclick="dipUI()">🤝 เจรจา [T]</button><button onclick="ally(0)" id="al0">👑 งำเมือง 150</button><button onclick="ally(1)" id="al1">👑 รามคำแหง 150</button><button onclick="skillUI()">🌟 ทักษะ</button><button onclick="codexUI()">📚 สมุด</button><button onclick="zoomBy(1.2)">🔍+</button><button onclick="zoomBy(.83)">🔍−</button><button id="sq" onclick="spl('q')">⚡ ฟ้าผ่า 40 [Q]</button><button id="sw" onclick="spl('w')">💚 เยียวยา 30 [W]</button><button id="se" onclick="spl('e')">🐉 อัญเชิญนาค 70 [E]</button><button id="snd" onclick="AUD.toggle()" title="เปิด/ปิดเสียง">🔊 [M]</button><button onclick="spd()" id="sd">⏩ 1x</button><button onclick="menu()">☰ เมนู</button></div>
 <div id="ms"></div><div id="prep"></div>
 <div id="bot"><canvas id="mm" width="160" height="110"></canvas><div id="pn"></div></div>
 <div id="md"></div><div id="tut"></div><div id="menu"></div>
@@ -272,7 +272,7 @@ startBattle();let h=ents.find(e=>e.t=='hall'&&e.team===0);Z=.85;cam={x:h.x-W/Z/2
 mc=document.createElement('canvas');mc.width=MW*T;mc.height=MH*T;let g=mc.getContext('2d');
 paintMap(g,n);
 fog();pdt=0;mmt=0;sig='';syncSel();
-$('md').style.display='grid';$('md').innerHTML=`<div><h2>${CS.n}</h2><span class='tg'>${TAGS[CS.g]}</span><p class='st'>${CS.l}</p>${CS.story!=null?styBrief():''}<div class='sec'>ชนะได้ 4 แบบ</div><div class='wg'><div><b>⚔ การรบ</b><span>ทำลายศาลาว่าการศัตรู</span></div><div><b>🤝 การทูต</b><span>บีบให้สวามิภักดิ์</span></div><div><b>⛪ ศรัทธา</b><span>สะสมให้ครบ ${FT} แต้ม</span></div><div><b>🐫 การค้า</b><span>สะสมให้ครบ ${TG} ทอง</span></div></div><div class='sec'>วิธีควบคุม</div><div class='kg'><span>ลากเมาส์</span><span>เลือกหน่วย</span><span>คลิกขวา</span><span>สั่งเดิน / โจมตี / เก็บทรัพยากร</span><span>ชาวบ้าน</span><span>เลือกแล้วสร้างอาคาร</span><span>1–4 · A · X</span><span>จัดทัพ · บุก · หยุด</span><span>Q W E · T</span><span>เวทมนตร์ · เจรจา</span><span>ลูกศร</span><span>เลื่อนจอ</span><span>Shift+คลิกขวา</span><span>เพิ่มจุดเดินต่อเนื่อง</span><span>Shift/Ctrl+5–9,0</span><span>บันทึกกลุ่ม (กดเลขเรียกใช้ กดสองครั้งเพื่อโฟกัส)</span><span>. (จุด)</span><span>เลือกชาวบ้านว่างงาน</span><span>G · M</span><span>เก็บอัตโนมัติ · เปิด/ปิดเสียง</span></div><p class='note'>${tu?'📖 โหมดสอนเล่น: ศัตรูจะไม่บุกจนกว่าคุณจะพร้อม ทำตามขั้นตอนที่มุมซ้ายบน':'⏳ มีเวลา 90 วินาทีจัดทัพก่อนศัตรูบุก'}</p><div class='act'><button onclick=\"go()\">⚔ เริ่มเตรียมทัพ</button></div></div>`}
+$('md').style.display='grid';$('md').innerHTML=`<div><h2>${CS.n}</h2><span class='tg'>${TAGS[CS.g]}</span><p class='st'>${CS.l}</p>${CS.story!=null?styBrief():''}<div class='sec'>ชนะได้ 4 แบบ</div><div class='wg'><div><b>⚔ การรบ</b><span>ทำลายศาลาว่าการศัตรู</span></div><div><b>🤝 การทูต</b><span>บีบให้สวามิภักดิ์</span></div><div><b>⛪ ศรัทธา</b><span>สะสมให้ครบ ${FT} แต้ม</span></div><div><b>🐫 การค้า</b><span>สะสมให้ครบ ${TG} ทอง</span></div></div><div class='sec'>วิธีควบคุม</div><div class='kg'><span>ลากเมาส์</span><span>เลือกหน่วย</span><span>คลิกขวา</span><span>สั่งเดิน / โจมตี / เก็บทรัพยากร</span><span>ชาวบ้าน</span><span>เลือกแล้วสร้างอาคาร</span><span>1–4 · A · X</span><span>จัดทัพ · บุก · หยุด</span><span>Q W E · T</span><span>เวทมนตร์ · เจรจา</span><span>ลูกศร</span><span>เลื่อนจอ</span><span>Shift+คลิกขวา</span><span>เพิ่มจุดเดินต่อเนื่อง</span><span>Shift/Ctrl+5–9,0</span><span>บันทึกกลุ่ม (กดเลขเรียกใช้ กดสองครั้งเพื่อโฟกัส)</span><span>M</span><span>เปิด/ปิดเสียง</span></div><p class='note'>${tu?'📖 โหมดสอนเล่น: ศัตรูจะไม่บุกจนกว่าคุณจะพร้อม ทำตามขั้นตอนที่มุมซ้ายบน':'⏳ มีเวลา 90 วินาทีจัดทัพก่อนศัตรูบุก'}</p><div class='act'><button onclick=\"go()\">⚔ เริ่มเตรียมทัพ</button></div></div>`}
 function go(){$('md').style.display='none';pause=0}
 function fog(){vis.fill(0);for(const e of ents)if(e.team===0&&(e.k=='u'||e.bp>=1)){let r=e.k=='b'?(e.t=='hall'?9:6):U[e.t].v,cx=e.x/T|0,cy=e.y/T|0;for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){if(i*i+j*j>r*r)continue;let a=cx+i,b=cy+j;if(a>=0&&b>=0&&a<MW&&b<MH){vis[b*MW+a]=1;ex[b*MW+a]=1}}}}
 const LY={r:1,b:2,u:3};let SG=null;
@@ -502,7 +502,7 @@ I=(t,x)=>`<div class="pi"><div class="pt">${t}</div><div class="ps">${x||''}</di
 CATS=[['เมือง',['hall','house','farm','market','temple','shrine','monument']],['ทหาร',['camp','range','stable','dock']],['ป้องกัน',['tower']]],
 bb=k=>bt(B[k].g+' '+B[k].n,`bd('${k}')`,B[k].c),
 bld=()=>{const used=[].concat(...CATS.map(c=>c[1])),rest=Object.keys(B).filter(k=>!used.includes(k));return CATS.map(([t,l])=>G('สร้าง: '+t,l.filter(k=>B[k]).map(bb).join(''))).join('')+G('สร้าง: อื่นๆ',rest.map(bb).join(''))};
-if(!s.length)h=I('พร้อมรบ','ยังไม่ได้เลือกหน่วยหรืออาคาร')+W(`<div class="hint"><span><kbd>ลากเมาส์</kbd> เลือกหน่วย</span><span><kbd>คลิกขวา</kbd> สั่งเดิน / โจมตี / เก็บของ</span><span><kbd>ลูกศร</kbd> เลื่อนจอ</span><span><kbd>Shift+คลิกขวา</kbd> เดินต่อเนื่อง</span><span><kbd>Shift+5–9</kbd> จัดกลุ่ม</span><span><kbd>.</kbd> ชาวบ้านว่าง</span><span>เลือก <b>ช่างก่อสร้าง</b> เพื่อสร้างอาคาร</span></div>`);
+if(!s.length)h=I('พร้อมรบ','ยังไม่ได้เลือกหน่วยหรืออาคาร')+W(`<div class="hint"><span><kbd>ลากเมาส์</kbd> เลือกหน่วย</span><span><kbd>คลิกขวา</kbd> สั่งเดิน / โจมตี / เก็บของ</span><span><kbd>ลูกศร</kbd> เลื่อนจอ</span><span><kbd>Shift+คลิกขวา</kbd> เดินต่อเนื่อง</span><span><kbd>Shift+5–9</kbd> จัดกลุ่ม</span><span>เลือก <b>ช่างก่อสร้าง</b> เพื่อสร้างอาคาร</span></div>`);
 else if(s[0].k=='b'||s[0].k=='r'){let b=s[0],d=B[b.t];
  if(b.k=='r')h=I(`${im('r_'+b.t)} ${RN[b.t]}`,`เหลือ ${b.amt}`)+W(`<div class="hint"><span>ให้ชาวบ้านคลิกขวาที่นี่เพื่อเก็บทรัพยากร</span></div>`);
  else{let a='',own=b.team===0;
@@ -1179,16 +1179,21 @@ function hudAddon(){const i=document.getElementById('idl'),a=document.getElement
  if(i&&ents){const n=ents.filter(isIdle).length;i.textContent='👷 ว่าง '+n+' [.]';i.classList.toggle('off',!n)}
  if(a)a.textContent='🔁 เก็บเอง: '+(AG?'เปิด':'ปิด')+' [G]'}
 function autoJob(u){const hall=ents.find(e=>e.t=='hall'&&e.team===0&&e.bp>=1);if(!hall)return;
- const cnt={};for(const e of ents)if(e.k=='u'&&e.team===0&&e.jt)cnt[e.jt]=(cnt[e.jt]||0)+1;
- const O=[['farm',0,350],['tree',1,350],['gold',2,200],['stone',4,80],['iron',5,40]];let best=null,bs=1e9;
- for(const[j,i,tg]of O){let ok;
-  if(j=='farm')ok=ents.some(e=>e.t=='farm'&&e.team===0&&e.bp>=1&&D(u,e)<480);
-  else{const r=near(u,e=>e.k=='r'&&e.t==j&&e.amt>0&&ex[(e.y/T|0)*MW+(e.x/T|0)]);ok=r&&D(u,r)<480}
-  if(!ok)continue;let sc=(res[i]+35*(cnt[j]||0))/tg;if(u.lj==j)sc*=.7;if(sc<bs){bs=sc;best=j}}
+ const cnt={};for(const e of ents)if(e!==u&&e.k=='u'&&e.team===0&&e.t=='worker'&&e.jt)cnt[e.jt]=(cnt[e.jt]||0)+1;
+ const av=j=>{if(j=='farm')return ents.some(e=>e.t=='farm'&&e.team===0&&e.bp>=1&&D(u,e)<480);
+  const r=near(u,e=>e.k=='r'&&e.t==j&&e.amt>0&&ex[(e.y/T|0)*MW+(e.x/T|0)]);return !!r&&D(u,r)<480};
+ const O=['farm','tree','gold','stone','iron'];let best=null;
+ /* ทรัพยากรที่ทำอยู่หมด -> กลับไปช่วยทำนา */
+ if(u.lj&&u.lj!='farm'&&!av(u.lj)&&av('farm'))best='farm';
+ /* ไม่ทำซ้ำกันถ้าไม่จำเป็น: เติมงานที่ยังไม่มีคนทำก่อน */
+ if(!best)for(const j of O)if(!cnt[j]&&av(j)){best=j;break}
+ /* งานครบทุกอย่างแล้ว -> ไปช่วยทำนา */
+ if(!best&&av('farm'))best='farm';
+ if(!best)for(const j of O)if(av(j)){best=j;break}
  if(best){u.jt=best;u.job=null;u.lj=best}}
 function addonTick(dt){if((gcd-=dt)>0)return;gcd=.8;
  for(const u of ents){if(u.k!='u'||u.team!==0||u.t!='worker')continue;
-  if(u._s===undefined){u._s=1;u.auto=(AG&&tm>3&&tut<0)?1:0}
+  if(u._s===undefined){u._s=1;u.auto=tut<0?1:0}
   if(u.jt){u.auto=1;u.lj=u.jt;continue}
   if(AG&&tut<0&&u.auto&&isIdle(u))autoJob(u)}}
 {const _sim=sim;sim=function(dt){_sim(dt);try{addonTick(dt)}catch(e){console.error(e)}};
@@ -1230,7 +1235,7 @@ onkeydown=e=>{if(e.target&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))re
  if(mod)return;
  if(k=='escape')mode=null;if(k.length==1&&'1234'.includes(k))fmt(+k-1);
  if(k=='x')stp();if(k=='z')shm(0);if(k=='c')shm(1);if(k=='a')am();if(k.length==1&&'qwe'.includes(k))spl(k);if(k=='t')dipUI();
- if(k=='.'){e.preventDefault();idleNext(e.shiftKey)}if(k=='g')toggleAG();if(k=='m')AUD.toggle()};
+ if(k=='m')AUD.toggle()};
 onkeyup=e=>{delete keys[kn(e)]};
 addEventListener('blur',()=>{for(const k in keys)delete keys[k]});
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.code=='KeyS'&&(e.key||'').toLowerCase()!='s'){e.preventDefault();if(typeof doSave=='function')doSave('m')}});
