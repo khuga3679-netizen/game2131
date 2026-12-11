@@ -655,7 +655,7 @@ function terrain(P,E){const rnd=(a,b)=>a+TRNG()*(b-a);let R=Object.assign({},REG
 for(let i=0;i<R.f;i++)blob(rnd(3,6),4);for(let i=0;i<R.s;i++)blob(rnd(2,4),5);
 if(R.v){let x=rnd(MW*.35,MW*.65);for(let y=0;y<MH;y++){x+=rnd(-1,1)*1.2;x=Math.max(8,Math.min(MW-8,x));for(let dx=-1;dx<=1;dx++){let xx=Math.round(x)+dx;if(xx>=0&&xx<MW&&map[y*MW+xx]!=2&&Math.hypot(xx-P.x-1,y-P.y-1)>8&&Math.hypot(xx-E.x-1,y-E.y-1)>8)map[y*MW+xx]=5}}}}
 function startBattle(){faith=0;trade=0;ended=0;bossK=0;evT=rnd(80,130);AL.forEach(a=>a.cd=0);wx=tut>=0?0:(Math.random()<.7?(REG[CS.r]||REG.sea).w:0);
-if(CS.boss&&tut<0){let h=ents.find(e=>e.t=='hall'&&e.team===1);if(h){let b=mu(CS.boss[0],1,h.x+rnd(-40,40),h.y+90);b.hp=b.mx=U[CS.boss[0]].hp*CS.boss[2]*(1+st*.08);b.boss=CS.boss[1];cdx('boss');if(CS.boss[0]=='yaksha')cdx('u_yaksha')}}
+if(CS.boss&&tut<0)setTimeout(()=>toast('👹 '+CS.boss[1]+' จะปรากฏเมื่อฐานศัตรูสร้างอาคารครบ'),2500)
 setTimeout(()=>toast(['☀ อากาศแจ่มใส','🌧 ฝนตก: ธนูแม่นน้อยลง เดินช้าลง','❄ อากาศหนาว: เดินช้าลง','🔥 แล้งจัด: นาข้าวให้ผลน้อย'][wx]),600)}
 
 /* ===== SAVE / LOAD ===== */
@@ -1235,6 +1235,19 @@ function bfToggle(){const p=document.getElementById('bfl');if(!p)return;const op
  if(open){p.style.top=(document.getElementById('top').getBoundingClientRect().bottom+6)+'px';bfRender()}}
 {const _s=sim;sim=function(dt){bfT-=dt;if(bfT<=0){bfT=.4;try{bfCalc()}catch(e){console.error(e)}}_s(dt)};
  const _i=init;init=function(n,tu){bfInit=0;bfSet='';_i(n,tu);bfT=0;try{bfCalc(true)}catch(e){}bfInit=1}}
+
+
+/* ===== บอสปรากฏเมื่อฐานศัตรูสร้างอาคารครบ ===== */
+function bossReqs(){const nb=new Set(CS.u.map(k=>U[k].b)),need=['house','farm','tower'];
+ if(nb.has('camp'))need.push('camp');if(nb.has('range')||CS.u.includes('archer'))need.push('range');if(nb.has('temple'))need.push('temple','market');return need}
+const bossHave=t=>ents.some(e=>e.k=='b'&&e.team===1&&e.t==t&&e.bp>=1&&e.hp>0);
+function bossSpawn(){let h=ents.find(e=>e.t=='hall'&&e.team===1);if(!h)return;
+ let b=mu(CS.boss[0],1,h.x+rnd(-40,40),h.y+90);b.hp=b.mx=U[CS.boss[0]].hp*CS.boss[2]*(1+st*.08);b.boss=CS.boss[1];
+ cdx('boss');if(CS.boss[0]=='yaksha')cdx('u_yaksha');shake(14);toast('👹 '+CS.boss[1]+' ปรากฏตัวแล้ว!')}
+function bossCheck(){if(!CS||!CS.boss||tut>=0||bossK||ended||ents.some(e=>e.boss))return;
+ if(!ents.some(e=>e.k=='b'&&e.team===1&&e.t=='hall'&&e.hp>0))return;
+ if(bossReqs().every(bossHave))bossSpawn()}
+{const _sb=sim;let bsT=0;sim=function(dt){_sb(dt);bsT-=dt;if(bsT<=0){bsT=1;try{bossCheck()}catch(e){console.error(e)}}}}
 
 /* ---- Shift + คลิกขวา = เพิ่มจุดเดินต่อเนื่อง ---- */
 {const _upd=upd;upd=function(u,dt){_upd(u,dt);if(u.team===0&&u.wq&&u.wq.length&&!u.dst&&!u.tg&&!u.jt)u.dst=u.wq.shift()};
