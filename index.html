@@ -207,6 +207,16 @@ body.botc #pn{display:none}
 #botR:hover::after,#botR.dr::after{opacity:1}
 body.userh #bot{height:var(--ubh)!important;max-height:none!important}
 body.botc #bot{height:auto!important}body.botc #botR{display:none}
+
+/* ===== table layout for command panel ===== */
+.pa{display:flex!important;flex-direction:column;gap:0!important}
+.pa>.pg{display:grid;grid-template-columns:84px 1fr;align-items:center;gap:8px;padding:4px 2px;border-bottom:1px solid #d4a44628}
+.pa>.pg:last-child{border-bottom:0}
+.pgl{flex:none!important;padding:0!important;font-size:11px;opacity:.75;font-weight:700;color:var(--gold2)}
+.pgb{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:5px}
+#pn .pgb .ab{width:100%;min-height:38px;display:flex;flex-flow:row wrap;align-items:center;justify-content:center;gap:0 5px;padding:3px 6px;margin:0}
+#pn .pgb .ab small{flex:0 0 100%;flex-wrap:wrap;justify-content:center;line-height:1.1}
+@media(max-width:760px){.pa>.pg{grid-template-columns:1fr}}
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="bfl"></div><div id="top"><span id="r"></span><button onclick="dipUI()">🤝 เจรจา [T]</button><button onclick="ally(0)" id="al0">👑 งำเมือง 150</button><button onclick="ally(1)" id="al1">👑 รามคำแหง 150</button><button onclick="skillUI()">🌟 ทักษะ</button><button onclick="codexUI()">📚 สมุด</button><button onclick="zoomBy(1.2)">🔍+</button><button onclick="zoomBy(.83)">🔍−</button><button id="sq" onclick="spl('q')">⚡ ฟ้าผ่า 40 [Q]</button><button id="sw" onclick="spl('w')">💚 เยียวยา 30 [W]</button><button id="se" onclick="spl('e')">🐉 อัญเชิญนาค 70 [E]</button><button id="bfb" onclick="bfToggle()" title="บัพจากสิ่งปลูกสร้าง">✨ บัพ 0/14</button><button id="snd" onclick="AUD.toggle()" title="เปิด/ปิดเสียง">🔊 [M]</button><button onclick="spd()" id="sd">⏩ 1x</button><button onclick="menu()">☰ เมนู</button></div>
