@@ -175,6 +175,32 @@ img.i{object-fit:contain;width:22px;height:22px;vertical-align:middle;margin-rig
 #bfl{position:fixed;left:10px;top:110px;z-index:60;width:min(360px,calc(100vw - 20px));max-height:62vh;overflow:auto;background:rgba(36,24,14,.97);border:2px solid #c9a24a;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.45;color:#f2e3bf;display:none;box-shadow:0 6px 24px #000a}
 #bfl h4{margin:0 0 2px;font-size:14px;color:#ffd978}#bfl .nt{opacity:.7;font-size:12px;margin-bottom:6px}
 #bfl .r{display:flex;gap:8px;align-items:flex-start;padding:5px 0;border-top:1px solid #ffffff18;opacity:.5}#bfl .r.on{opacity:1}#bfl .r b{display:block}#bfl .r.on b{color:#ffd978}#bfl .r .ic{font-size:18px;width:24px;text-align:center}
+
+/* ===== compact UI v2: เพิ่มพื้นที่แผนที่ ===== */
+:root{--th:40px;--bh:0px}
+#top{padding:3px 8px;padding-top:max(3px,env(safe-area-inset-top));gap:4px;font-size:12.5px;align-items:center}
+#top>img.bg,#bot>img.bg{opacity:.9}
+#top button{padding:4px 9px;font-size:12.5px;white-space:nowrap}
+#top #r{font-size:13px;white-space:nowrap;margin-right:2px}
+#bot{min-height:0!important;max-height:26vh!important;padding:4px 8px;padding-bottom:max(4px,env(safe-area-inset-bottom));gap:8px}
+#mm{width:124px;height:85px;align-self:flex-start}
+#pn{gap:10px}
+.pi{flex-basis:clamp(150px,17vw,220px);gap:2px;padding-right:8px}
+.pt{font-size:13.5px}.ps{font-size:11.5px;line-height:1.35}
+.pa{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:2px 14px;align-content:start}.pg{gap:6px;min-width:0}.pgl{flex-basis:58px;padding-top:5px;font-size:10.5px}.pgb{gap:4px}.pa>:not(.pg){grid-column:1/-1}
+#pn .ab{min-width:0;padding:3px 8px;font-size:12px;line-height:1.15;border-radius:7px}
+#pn .ab small{font-size:10.5px;margin-top:1px}
+.hint{font-size:11.5px;gap:4px}.hint span{padding:2px 8px}
+body.botc #bot{right:auto;max-height:none!important}
+body.botc #pn{display:none}
+#botT{position:fixed;right:10px;bottom:calc(var(--bh) + 4px);z-index:30;padding:3px 10px;font-size:12px;color:#f3e6c8;white-space:nowrap}
+#botT:hover{filter:brightness(1.2)}
+#ms{top:calc(var(--th) + 8px)}
+#prep{top:calc(var(--th) + 6px);padding:5px 10px;font-size:12.5px}
+#tut{top:calc(var(--th) + 8px)}
+#bfl{top:calc(var(--th) + 6px)}
+#acc{top:auto!important;bottom:calc(var(--bh) + 4px);left:8px!important;transform:none!important}
+@media(max-width:760px){#mm{width:96px;height:66px}#top button{padding:3px 7px;font-size:12px}}
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="bfl"></div><div id="top"><span id="r"></span><button onclick="dipUI()">🤝 เจรจา [T]</button><button onclick="ally(0)" id="al0">👑 งำเมือง 150</button><button onclick="ally(1)" id="al1">👑 รามคำแหง 150</button><button onclick="skillUI()">🌟 ทักษะ</button><button onclick="codexUI()">📚 สมุด</button><button onclick="zoomBy(1.2)">🔍+</button><button onclick="zoomBy(.83)">🔍−</button><button id="sq" onclick="spl('q')">⚡ ฟ้าผ่า 40 [Q]</button><button id="sw" onclick="spl('w')">💚 เยียวยา 30 [W]</button><button id="se" onclick="spl('e')">🐉 อัญเชิญนาค 70 [E]</button><button id="bfb" onclick="bfToggle()" title="บัพจากสิ่งปลูกสร้าง">✨ บัพ 0/14</button><button id="snd" onclick="AUD.toggle()" title="เปิด/ปิดเสียง">🔊 [M]</button><button onclick="spd()" id="sd">⏩ 1x</button><button onclick="menu()">☰ เมนู</button></div>
@@ -1476,5 +1502,21 @@ $('lo').onclick=async()=>{await flush();ready=false;LK.forEach(k=>_r.call(localS
 if(typeof menu=='function')menu()}
 onAuthStateChanged(au,async u=>{if(!u){uid=null;ready=false;$('acc').innerHTML='';$('lg').style.display='grid';return}
 try{await hydrate(u)}catch(e){console.error(e);M('โหลดข้อมูลบัญชีไม่ได้ ตรวจ Firestore rules แล้วลองใหม่');uid=null;await signOut(au)}});
+</script>
+
+<script>
+(()=>{try{
+const top_=document.getElementById('top'),bot=document.getElementById('bot');
+const b=document.createElement('button');b.id='botT';const bt=document.createElement('span');b.appendChild(bt);document.body.appendChild(b);
+const set=c=>{document.body.classList.toggle('botc',c);bt.textContent=c?'▲ แผงคำสั่ง [Tab]':'▼ ซ่อนแผง [Tab]';try{localStorage.setItem('lanna_botc',c?'1':'0')}catch(e){}};
+let init=false;try{init=localStorage.getItem('lanna_botc')=='1'}catch(e){}
+set(init);
+b.onclick=()=>set(!document.body.classList.contains('botc'));
+addEventListener('keydown',e=>{if(e.key=='Tab'&&!/^(INPUT|TEXTAREA|SELECT)$/.test((e.target||{}).tagName||'')){e.preventDefault();b.onclick()}});
+const sync=()=>{const r=document.documentElement.style;r.setProperty('--th',top_.getBoundingClientRect().height+'px');r.setProperty('--bh',bot.getBoundingClientRect().height+'px')};
+new ResizeObserver(sync).observe(top_);new ResizeObserver(sync).observe(bot);addEventListener('resize',sync);sync();
+const mm=document.getElementById('mm');
+mm.onmousedown=e=>{const r=mm.getBoundingClientRect();cam.x=(e.clientX-r.left)/r.width*MW*T-W/Z/2;cam.y=(e.clientY-r.top)/r.height*MH*T-H/Z/2};
+}catch(err){console.warn('compact UI',err)}})();
 </script>
 </body></html>
