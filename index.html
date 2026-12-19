@@ -201,6 +201,12 @@ body.botc #pn{display:none}
 #bfl{top:calc(var(--th) + 6px)}
 #acc{top:auto!important;bottom:calc(var(--bh) + 4px);left:8px!important;transform:none!important}
 @media(max-width:760px){#mm{width:96px;height:66px}#top button{padding:3px 7px;font-size:12px}}
+
+#botR{position:absolute;left:0;right:0;top:-6px;height:14px;cursor:ns-resize;z-index:6;touch-action:none}
+#botR::after{content:'';position:absolute;left:50%;top:3px;width:64px;height:5px;margin-left:-32px;border-radius:3px;background:#d4a446;opacity:.55;transition:opacity .15s}
+#botR:hover::after,#botR.dr::after{opacity:1}
+body.userh #bot{height:var(--ubh)!important;max-height:none!important}
+body.botc #bot{height:auto!important}body.botc #botR{display:none}
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="bfl"></div><div id="top"><span id="r"></span><button onclick="dipUI()">🤝 เจรจา [T]</button><button onclick="ally(0)" id="al0">👑 งำเมือง 150</button><button onclick="ally(1)" id="al1">👑 รามคำแหง 150</button><button onclick="skillUI()">🌟 ทักษะ</button><button onclick="codexUI()">📚 สมุด</button><button onclick="zoomBy(1.2)">🔍+</button><button onclick="zoomBy(.83)">🔍−</button><button id="sq" onclick="spl('q')">⚡ ฟ้าผ่า 40 [Q]</button><button id="sw" onclick="spl('w')">💚 เยียวยา 30 [W]</button><button id="se" onclick="spl('e')">🐉 อัญเชิญนาค 70 [E]</button><button id="bfb" onclick="bfToggle()" title="บัพจากสิ่งปลูกสร้าง">✨ บัพ 0/14</button><button id="snd" onclick="AUD.toggle()" title="เปิด/ปิดเสียง">🔊 [M]</button><button onclick="spd()" id="sd">⏩ 1x</button><button onclick="menu()">☰ เมนู</button></div>
@@ -1518,5 +1524,22 @@ new ResizeObserver(sync).observe(top_);new ResizeObserver(sync).observe(bot);add
 const mm=document.getElementById('mm');
 mm.onmousedown=e=>{const r=mm.getBoundingClientRect();cam.x=(e.clientX-r.left)/r.width*MW*T-W/Z/2;cam.y=(e.clientY-r.top)/r.height*MH*T-H/Z/2};
 }catch(err){console.warn('compact UI',err)}})();
+</script>
+
+<script>
+(()=>{try{
+const bot=document.getElementById('bot'),h=document.createElement('div');h.id='botR';h.title='ลากขึ้น/ลงเพื่อปรับความสูง (ดับเบิลคลิกเพื่อรีเซ็ต)';bot.appendChild(h);
+const mn=90,mx=()=>Math.round(innerHeight*.7),B=document.body;
+const apply=v=>{if(v==null){B.classList.remove('userh');try{localStorage.removeItem('lanna_bh')}catch(e){}return}
+v=Math.max(mn,Math.min(mx(),Math.round(v)));B.classList.add('userh');document.documentElement.style.setProperty('--ubh',v+'px');try{localStorage.setItem('lanna_bh',v)}catch(e){}};
+try{const v=+localStorage.getItem('lanna_bh');if(v)apply(v)}catch(e){}
+let sy=0,sh=0,on=false;
+h.onpointerdown=e=>{e.preventDefault();e.stopPropagation();on=true;sy=e.clientY;sh=bot.getBoundingClientRect().height;h.setPointerCapture(e.pointerId);h.classList.add('dr')};
+h.onpointermove=e=>{if(on)apply(sh+(sy-e.clientY))};
+h.onpointerup=h.onpointercancel=e=>{on=false;h.classList.remove('dr')};
+h.ondblclick=()=>apply(null);
+h.onmousedown=e=>e.stopPropagation();
+addEventListener('resize',()=>{if(B.classList.contains('userh')){try{const v=+localStorage.getItem('lanna_bh');if(v)apply(v)}catch(e){}}});
+}catch(err){console.warn('resize bar',err)}})();
 </script>
 </body></html>
