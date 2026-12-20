@@ -576,18 +576,18 @@ const poolU=CS.u.slice();if(s>=2&&poolU.includes('archer'))poolU.push('crossbow'
 const nb=new Set(poolU.map(k=>U[k].b));
 const plan=[['house',epop>=pcap-4&&cnt('house')<12],['camp',nb.has('camp')&&!cnt('camp')],['farm',cnt('farm')<2+(s>=3)+(s>=6)],
 ['range',nb.has('range')&&!cnt('range')],['market',nb.has('temple')&&!cnt('temple')&&!cnt('market')],['temple',nb.has('temple')&&!cnt('temple')],
-['tower',cnt('tower')<2+Math.min(s,5)+(E.nw>2?1:0)&&tm>30],['camp',cnt('camp')<1+(s>=3)+(s>=6)],
+['tower',cnt('tower')<2+Math.min(s,5)+(E.nw>2?1:0)+(window.AWI?AWI.tw|0:0)&&tm>30],['camp',cnt('camp')<1+(s>=3)+(s>=6)],
 ['range',nb.has('range')&&cnt('range')<1+(s>=4)],['house',cnt('house')<2+s&&epop>=pcap-9]];
 if(E.bt>0)E.bt--;else for(const[t,c]of plan){if(!c)continue;let d=B[t];if(d.req&&!done(d.req))continue;if(d.c.some((v,i)=>v&&!src(i)))continue;
 if(ecan(d.c)){let p=t=='tower'?eplace(t,h,E.ang,140,300,.9):t=='farm'?eplace(t,h,null,90,190):eplace(t,h,null,110,280);if(p){epay(d.c);mb(t,1,p.tx,p.ty,0,E.hm);E.fl=0}else{E.bt=8;E.fl=Math.min(8,(E.fl||0)+1)}break}
 need=d.c;saving=1;break}
 /* ฝึกชาวบ้านและทหาร */
-const wt=Math.min(20,6+Math.round(s*1.5)+(E.nw>1?2:0)),hb=bs.find(b=>b.t=='hall'&&b.bp>=1&&!b.ek);
+const wt=Math.min(20,6+Math.round(s*1.5)+(E.nw>1?2:0)+(window.AWI?AWI.wk|0:0)),hb=bs.find(b=>b.t=='hall'&&b.bp>=1&&!b.ek);
 if(hb&&ws.length<wt&&epop<ecap&&ecan(U.worker.c)){epay(U.worker.c);hb.ek='worker';hb.et=U.worker.t}
 const amax=Math.min(60,14+s*5+E.nw*2);
 if(army.length<amax&&(!saving||army.length<4+s||thr)){
 const pc={};pu.forEach(u=>pc[u.t]=(pc[u.t]||0)+1);
-const wg={spear:1+(pc.scout||0)*.15,archer:1+(pc.spear||0)*.15,scout:.6+(pc.archer||0)*.15,crossbow:.9+(pc.spear||0)*.1,monk:army.length>=6&&army.filter(u=>u.t=='monk').length<army.length/6?.8:0,mage:.7};
+const wg={spear:1+(pc.scout||0)*.15,archer:1+(pc.spear||0)*.15,scout:.6+(pc.archer||0)*.15,crossbow:.9+(pc.spear||0)*.1,monk:army.length>=6&&army.filter(u=>u.t=='monk').length<army.length/6?.8:0,mage:.7};window.awiW&&awiW(wg,pc);
 let e0=epop;
 for(const b of bs){if(b.bp<1||b.ek||b.t=='hall'||e0>=ecap)continue;
 let ks=poolU.filter(k=>U[k].b==b.t&&ecan(U[k].c)&&(wg[k]||0)>0);if(!ks.length)continue;
@@ -605,7 +605,7 @@ for(const u of ws.filter(u=>!u.jt&&!u.dst)){let j=pick();if(j){u.jt=j;u.job=null
 let mv=null,ms=60;for(const u of ws)if(u.jt&&JS[u.jt]!=null){let x=E.r[JS[u.jt]]-TG[u.jt];if(x>ms){ms=x;mv=u}}
 if(mv){let j=pick();if(j&&j!=mv.jt&&sc(j)>0){cj[mv.jt]--;mv.jt=j;mv.job=null;cj[j]=(cj[j]||0)+1}}}
 /* กองทัพ: ตั้งรับ และยกทัพเป็นระลอก */
-const free=army.filter(u=>!u.wv&&(!u.boss||E.nw>=2));
+if(window.awiArmy&&awiArmy(dt,E,s,army,us,pu,pb,bs,h,thr,atk,amax))return;const free=army.filter(u=>!u.wv&&(!u.boss||E.nw>=2));
 if(E.wv){const wu=army.filter(u=>u.wv),hp=wu.reduce((a,u)=>a+u.hp,0);
 if(!wu.length||truce>0||hp<E.w0*.35){wu.forEach(u=>{u.wv=0;u.ac=0;u.tg=null;u.dst={x:E.rx+rnd(-50,50),y:E.ry+rnd(-50,50)}});E.wv=0;E.w=0}
 else wu.forEach(u=>{if(!u.tg&&!u.dst){let t=near(u,e=>e.team===0&&e.k=='b')||near(u,e=>e.team===0&&e.k=='u'&&!e.dg);if(t){u.dst={x:t.x+rnd(-30,30),y:t.y+rnd(-30,30)};u.ac=1}}})}
@@ -1826,5 +1826,160 @@ function setSkin(){let id=-9;try{id=CS&&CS.id}catch(e){}window.FSK=FAC[ST[id]]||
 const _i=init;init=function(){const r=_i.apply(this,arguments);try{setSkin()}catch(e){}return r};
 }catch(err){console.warn('addon units',err)}})();
 
+</script>
+<script id="awi">
+/* ===== ADAPTIVE WAR INTELLIGENCE (AWI) =====
+   1 สังเกต  2 เรียนรู้  3 วางแผนกลยุทธ์  4 สั่งการยุทธวิธี  5 วิวัฒนาการความยาก
+   ต่อเข้ากับ ai() เดิมที่ awiArmy / awiW และตัวแปร AWI.tw / AWI.wk */
+(()=>{try{
+const LN=['Rookie','Veteran','Strategist','Zhuge Liang'],LI=['🌱','⚔️','📜','🪭'],KEY='lannaAWI';
+const G=window.AWI={lv:0,pick:-1,tw:0,wk:0,op:null,rd:[],rt:0,lw:0,ll:0,sz:1,la:-99,O:null};
+let M={g:0,w:0,l:0,rush:.3,turt:.3,boom:.3,cav:.2,arc:.3,mel:.5,tac:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)M=Object.assign(M,s);const p=localStorage.getItem(KEY+'P');if(p!=null)G.pick=+p}catch(e){}
+const sv=()=>{try{localStorage.setItem(KEY,JSON.stringify(M))}catch(e){}};
+const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),ema=(k,v)=>{M[k]=cl(M[k]*.65+v*.35,0,1)};
+const land=u=>!U[u.t].sea,fight=u=>u.k=='u'&&!u.dg&&!['worker','builder','spy','merchant'].includes(u.t);
+const mv=(u,x,y,hold)=>{u.tg=null;u.ac=0;u.dst={x,y};if(hold)u.sc=1.8},go=(u,x,y)=>{u.ac=1;u.dst={x,y}};
+const J=(p,r)=>({x:p.x+rnd(-r,r),y:p.y+rnd(-r,r)}),mvT=(u,p,r,h)=>{const j=J(p,r);mv(u,j.x,j.y,h)},goT=(u,p,r)=>{const j=J(p,r);go(u,j.x,j.y)};
+const lp=(a,b,f,o)=>{const dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy)||1;return{x:a.x+dx*f-dy/L*o,y:a.y+dy*f+dx/L*o}};
+const okp=p=>{const a=p.x/T|0,b=p.y/T|0;return a>0&&b>0&&a<MW-1&&b<MH-1&&map[b*MW+a]!=2};
+const fix=(p,s)=>{p.x=cl(p.x,T*2,(MW-2)*T);p.y=cl(p.y,T*2,(MH-2)*T);for(let i=0;i<9&&!okp(p);i++){p.x+=(s.x-p.x)*.25;p.y+=(s.y-p.y)*.25}return p};
+/* จุดซุ่ม: ชอบพื้นที่ซ่อนตัว (ภูมิประเทศ 4) รองลงมาป่า (3) */
+const cover=p=>{let b=null,bs=9;const cx=p.x/T|0,cy=p.y/T|0;for(let j=-6;j<=6;j++)for(let i=-6;i<=6;i++){const a=cx+i,c=cy+j;if(a<1||c<1||a>=MW-1||c>=MH-1)continue;const t=map[c*MW+a];if(t!=4&&t!=3)continue;const d=Math.hypot(i,j)+(t==3?2.5:0);if(d<bs){bs=d;b={x:a*T+T/2,y:c*T+T/2}}}return b||p};
+const ctr=a=>({x:a.reduce((s,u)=>s+u.x,0)/a.length,y:a.reduce((s,u)=>s+u.y,0)/a.length});
+const locP=(c,r,pu,pb)=>pu.filter(p=>fight(p)&&D(p,c)<r).reduce((s,p)=>s+p.hp,0)+pb.filter(b=>b.t=='tower'&&b.bp>=1&&D(b,c)<260).length*450;
+const lvAuto=()=>{const t=Math.min(CS&&CS.tier||0,9);return cl((t<=1?0:t<=3?1:t<=6?2:3)+(M.g>=4&&t>=2?1:0),0,3)};
+const setLv=()=>{G.lv=G.pick>=0?G.pick:lvAuto()};
+
+/* ---------- 1. Observation System ---------- */
+function observe(pu,pb,h){const O=G.O,ar=pu.filter(u=>fight(u)&&land(u)),n=Math.max(1,ar.length);
+ O.n=ar.length;O.pow=ar.reduce((s,u)=>s+u.hp,0);
+ O.rng=ar.filter(u=>U[u.t].r>60&&!U[u.t].heal).length/n;O.cav=ar.filter(u=>u.t=='scout'||u.t=='prince').length/n;O.hl=ar.filter(u=>U[u.t].heal).length/n;O.mel=Math.max(0,1-O.rng-O.cav-O.hl);
+ O.big=ar.filter(u=>U[u.t].big).length;
+ O.cx=ar.reduce((s,u)=>s+u.x,0)/n;O.cy=ar.reduce((s,u)=>s+u.y,0)/n;
+ const ph=pb.find(e=>e.t=='hall')||pb[0];
+ O.tw=pb.filter(b=>b.t=='tower'&&b.bp>=1).length;O.wk=pu.filter(u=>u.t=='worker').length;O.wm=Math.max(O.wm,O.wk);
+ const d=ar.length?Math.hypot(O.cx-h.x,O.cy-h.y):1e9;O.vel=O.d!=null&&O.d<1e9&&d<1e9?O.d-d:0;O.d=d;
+ O.home=ph&&ar.length&&Math.hypot(O.cx-ph.x,O.cy-ph.y)<380?1:0;
+ if(ar.length>=3){O.sn++;O.cs+=O.cav;O.rs+=O.rng;O.ms+=O.mel;O.hs+=O.home}
+ if(d<650&&ar.length>=3){if(!O.t1)O.t1=tm|0;O.atk=1}else if(d>900)O.atk=0}
+
+/* ---------- 2. Learning System ---------- */
+function learn(w){const O=G.O;if(!O||O.done||O.sn<5)return;O.done=1;M.g++;w?M.l++:M.w++;
+ ema('rush',O.t1&&O.t1<300?1:O.t1&&O.t1<500?.5:0);ema('turt',cl(O.tw/5,0,1)*.5+O.hs/O.sn*.5);ema('boom',cl(O.wm/16,0,1));
+ ema('cav',O.cs/O.sn);ema('arc',O.rs/O.sn);ema('mel',O.ms/O.sn);sv()}
+function evolve(){if(G.pick>=0||G.lv>=3)return;if(G.ll-G.lw>=2){G.lv++;G.lw=G.ll=0;toast('🧠 ศัตรูเรียนรู้จากการรบ ยกระดับเป็น '+LN[G.lv]+'!')}}
+
+/* ---------- 3. Strategic Planner ---------- */
+function plan(){const O=G.O,lv=G.lv;
+ G.tw=lv<1?0:(M.rush>.55?2:M.rush>.25?1:0)+(O.t1&&O.t1<300?1:0);  /* วางแผนป้องกัน: ถ้าผู้เล่นชอบบุกเร็วให้สร้างหอรบเพิ่ม */
+ G.wk=lv<2?0:(M.boom>.6||O.wk>12?2:1)}                              /* วางแผนเศรษฐกิจ: ชาวบ้านเพิ่มตามคู่ต่อสู้ */
+window.awiW=(wg,pc)=>{try{const O=G.O,lv=G.lv,k=[.4,.9,1.4,1.9][lv],m=[0,.2,.5,.65][lv],w=O.n>=3?1-m:(lv?0:1),mm=1-w;  /* วางแผนกองทัพ: เลือกหน่วยที่ชนะกลุ่มของผู้เล่น */
+ const r=(O.rng||0)*w+M.arc*mm,c=(O.cav||0)*w+M.cav*mm,ml=(O.mel||0)*w+M.mel*mm;
+ wg.spear*=1+c*k*1.5;wg.archer*=1+ml*k*1.1;wg.scout*=1+r*k*1.6;wg.crossbow*=1+(ml*.8+c*.5)*k;
+ if(lv>=2){wg.mage*=1+((O.tw>=3||M.turt>.55)?1.2:0)+(O.big?.5:0);wg.scout*=1.25}
+ if(lv>=3&&O.hl>.1)wg.scout*=1.4}catch(e){}return wg};
+function tgt(R,pb){const lv=G.lv,bl=pb.filter(b=>b.bp>=1);if(!bl.length)return null;let best=null,bs=1e9;   /* วางแผนโจมตี: เลือกเป้าหมาย */
+ for(const b of bl){let s=D(b,R)*(lv>=2?.5:1);
+  if(lv>=2){s+=pb.filter(t=>t.t=='tower'&&t.bp>=1&&D(t,b)<260).length*(lv>=3?330:240);if(['farm','depot','market','house'].includes(b.t))s-=200;if(b.t=='tower')s+=150;if(lv>=3&&b.t=='hall')s-=80}
+  if(s<bs){bs=s;best=b}}return best}
+function choose(mine){const lv=G.lv,O=G.O,tw=O.tw||0,c={direct:1};
+ if(lv>=1)c.lure=.8+(O.mel>.5?.4:0)+(tw?0:.2)-(O.cav>.35?.3:0);
+ if(lv>=2)c.flank=1+(O.rng>.35?.5:0)+(tw>=3?.4:0)+(mine.length>=12?.3:0);
+ if(tw>=3)c.direct*=.5;let tot=0;
+ for(const k in c){const r=M.tac[k];if(r)c[k]*=cl(1+(r.w-r.l)/(r.w+r.l+3)*1.2,.35,1.8);tot+=c[k]}   /* ปรับแผนจากผลการรบที่ผ่านมา */
+ let x=Math.random()*tot;for(const k in c){x-=c[k];if(x<=0)return k}return 'direct'}
+
+/* ---------- 4. Tactical Commander ---------- */
+/* ตัดเสบียง: ม้าเร็วลอบฆ่าชาวบ้าน/พ่อค้า/นา ที่อยู่นอกการคุ้มกัน */
+function raid(E,cand,pu,pb,R,byId,thr){const lv=G.lv;if(lv<2)return;G.rt++;
+ const rs=G.rd.map(i=>byId.get(i)).filter(u=>u&&u.hp>0),pf=pu.filter(fight);
+ const rt=u=>{let b=null,bd=1e9;for(const p of pu){if(!['worker','builder','merchant'].includes(p.t)||pf.some(f=>D(f,p)<240))continue;const d=D(u,p);if(d<bd){bd=d;b=p}}
+  if(!b)for(const p of pb){if(!['farm','market','depot'].includes(p.t)||p.bp<1||pf.some(f=>D(f,p)<260))continue;const d=D(u,p);if(d<bd){bd=d;b=p}}return b};
+ const rel=()=>{rs.forEach(u=>{u.rd=0;u.ord=0;u.rtr=0;mvT(u,R,50)});G.rd=[];G.rt=0};
+ if(rs.length){if(thr||G.rt>50){rel();return}let busy=0;
+  for(const u of rs){if(u.hp<u.mx*.45||pf.some(p=>D(p,u)<(U[p.t].r>60?210:160))){u.ord=0;mv(u,R.x,R.y,1);u.rtr=1;busy++;continue}
+   if(u.rtr){if(D(u,R)<260)u.rtr=0;else{mv(u,R.x,R.y,1);busy++;continue}}
+   if(!u.tg||u.tg.hp<=0){const t=rt(u);if(t){u.tg=t;u.ord=1;u.dst=null;busy++}}else busy++}
+  if(!busy)rel();return}
+ if(G.rt>(lv>=3?22:34)&&!thr&&E.w>15&&(!G.op||G.op.ph!='w')){
+  const c=cand.slice().sort((a,b)=>U[b.t].s-U[a.t].s),n=2+(lv-2)*2;
+  if(c.length>=n+4&&rt(c[0])){c.slice(0,n).forEach(u=>{u.rd=1;u.ord=1;u.tg=rt(u)});G.rd=c.slice(0,n).map(u=>u.id);G.rt=0;toast('🐎 ศัตรูส่งม้าเร็วตัดเสบียง!')}else G.rt=10}}
+
+function runOp(op,E,R,pu,pb,byId,hl){const lv=G.lv,O=G.O,us=op.i.map(i=>byId.get(i)).filter(u=>u&&u.hp>0),age=tm-op.t0,n0=op.n0;
+ const fin=(w,neu)=>{if(!neu){const r=M.tac[op.tac]||(M.tac[op.tac]={w:0,l:0});w?r.w++:r.l++;   /* บันทึกผลการรบ */
+   if(w){G.lw++;G.sz=Math.max(.8,G.sz-.08)}else{G.ll++;G.sz=Math.min(1.7,G.sz+.2)}E.w=w?0:-12;sv();evolve()}
+  G.op=null;us.forEach(u=>{u.ord=0;u.ac=0;u.sc=0;if(D(u,R)>260)mvT(u,R,60)})};
+ if(!us.length){fin(false);return}if(truce>0){fin(false,1);return}
+ const hp=us.reduce((a,u)=>a+u.hp,0),c=ctr(us);
+ hl.forEach(m=>{if(!m.tg)m.dst=J(op.ph=='r'?R:c,40)});
+ if(op.ph=='a'||op.ph=='s'){const lo=locP(c,330,pu,pb);   /* ถอยทัพ: เมื่อกำลังเสียเปรียบ */
+  if(hp<op.hp0*(lv?.42:.33)||(lv>=1&&lo>0&&hp<lo*(lv>=3?.6:.45))){op.ph='r';op.tr=tm;us.forEach(u=>{u.ord=0;mvT(u,R,60,1)});return}}
+ if(op.ph=='r'){us.forEach(u=>{if(!u.dst||D(u,R)>260)mvT(u,R,60,1)});if(us.filter(u=>D(u,R)<240).length>=us.length*.7||tm-op.tr>28)fin(false);return}
+ if(op.ph=='h'){   /* ซุ่มโจมตี: ซ่อนตัวรอ แล้วฟาดเมื่อศัตรูเดินผ่าน */
+  const nr=pu.filter(p=>fight(p)&&D(p,op.ap)<290).length;us.forEach(u=>{u.sc=1.8;if(!u.dst&&D(u,op.ap)>120)mvT(u,op.ap,40,1)});
+  if(nr>=2||hp<op.hp0*.93){op.ph='s';us.forEach(u=>{u.sc=0})}else if(age>75)fin(false,1);return}
+ if(op.ph=='b'||op.ph=='p'){   /* ล่อศัตรู: ทหารเร็วยั่ว แล้ววิ่งกลับให้หอรบ/กองหลักรุมตี */
+  const bt=op.b.map(i=>byId.get(i)).filter(u=>u&&u.hp>0);
+  if(!bt.length||age>45){op.ph='a';us.forEach(u=>goT(u,byId.get(op.tg)||R,40));return}
+  if(op.ph=='b'){bt.forEach(u=>{u.sc=1.8;if(!u.dst)mvT(u,op.bp,30,1)});
+   if(bt.some(u=>u.hp<u.mx*.8||pu.some(p=>fight(p)&&D(p,u)<250))){op.ph='p';bt.forEach(u=>mvT(u,op.lz,40,1))}}
+  else{bt.forEach(u=>{if(!u.dst)mvT(u,op.lz,40,1)});
+   if(pu.filter(p=>fight(p)&&D(p,op.lz)<340).length>=2||bt.every(u=>D(u,op.lz)<160)){op.ph='s';us.forEach(u=>{u.sc=0;u.ac=1})}}
+  return}
+ if(op.ph=='w'){   /* ตีโอบ: แบ่งสองสายอ้อมไปตั้งที่ข้างศัตรู แล้วเข้าตีพร้อมกัน */
+  const arr=op.g.map((g,k)=>{const gu=g.map(i=>byId.get(i)).filter(u=>u&&u.hp>0);return gu.length?gu.filter(u=>D(u,op.wp[k])<170).length/gu.length:1});
+  op.g.forEach((g,k)=>g.forEach(i=>{const u=byId.get(i);if(u&&u.hp>0){u.sc=1.8;if(!u.dst&&D(u,op.wp[k])>150)mvT(u,op.wp[k],45,1)}}));
+  if((arr[0]>=.6&&arr[1]>=.6)||age>26){op.ph='a';const t=byId.get(op.tg)||R;us.forEach(u=>{u.sc=0;goT(u,t,40)})}return}
+ if(op.ph=='s'){   /* สปริง: พุ่งใส่พลธนู/เครื่องล้อมก่อน */
+  const f=e=>e.team===0&&fight(e)&&D(e,c)<700,t=near(c,e=>f(e)&&(U[e.t].r>60||U[e.t].big))||near(c,f);
+  if(t)us.forEach(u=>{if(!u.tg||u.tg.hp<=0)go(u,t.x,t.y)});
+  else if(op.tac=='lure'){op.ph='a';us.forEach(u=>goT(u,byId.get(op.tg)||R,40))}
+  else{op.q=(op.q||0)+1;if(op.q>8)fin(us.length>=n0*.6&&O.pow<op.pp0*.8)}
+  return}
+ let t=byId.get(op.tg);   /* ฝั่งโจมตีตรง */
+ if(!t||t.hp<=0||t.team!==0){op.kills++;const nt=tgt(R,pb);if(!nt){fin(true);return}op.tg=nt.id;t=nt;us.forEach(u=>goT(u,nt,40))}
+ us.forEach(u=>{if(!u.dst&&!u.tg)goT(u,t,50)});
+ if(age>180||us.length<n0*.3)fin(us.length>=n0*.55&&op.kills>0)}
+
+window.awiArmy=(dt,E,s,army,us,pu,pb,bs,h,thr,atk,amax)=>{try{
+ if(E.rx==null||!G.O||ended)return false;
+ const lv=G.lv,O=G.O,R={x:E.rx,y:E.ry},byId=new Map(ents.map(e=>[e.id,e]));
+ observe(pu,pb,h);plan();
+ const un=army.filter(u=>land(u)&&(!u.boss||E.nw>=2));
+ raid(E,un.filter(u=>!U[u.t].heal&&!u.rd&&!(G.op&&G.op.i.includes(u.id))),pu,pb,R,byId,thr);
+ const mine=un.filter(u=>!U[u.t].heal&&!u.rd),hl=un.filter(u=>U[u.t].heal);
+ if(G.op){runOp(G.op,E,R,pu,pb,byId,hl);return true}
+ if(thr)mine.forEach(u=>{if(!u.tg)goT(u,thr,30)});
+ else{mine.forEach(u=>{if(u.ac&&!u.tg&&!u.dst){u.ac=0;mvT(u,R,50)}});hl.forEach(u=>{if(!u.dst&&D(u,R)>300)mvT(u,R,60)})}
+ const mw=mine.reduce((a,u)=>a+u.hp,0),base={tac:'',ph:'a',t0:tm,i:mine.map(u=>u.id),n0:mine.length,hp0:mw,pp0:O.pow||0,kills:0};
+ if(lv>=3&&!thr&&O.atk&&O.vel>8&&O.n>=4&&O.d>500&&O.d<1300&&mine.length>=6&&tm-G.la>45){   /* ซุ่มรับทัพผู้เล่น */
+  G.la=tm;const ap=cover(fix(lp(h,{x:O.cx,y:O.cy},.4,(Math.random()<.5?1:-1)*(170+rnd(0,60))),h));
+  G.op=Object.assign(base,{tac:'ambush',ph:'h',ap,tg:null});mine.forEach(u=>mvT(u,ap,40,1));return true}
+ const sz=Math.max(5,Math.round(Math.min(7+s*3,36)*G.sz*(lv?1:1.1)));
+ if(atk&&mine.length>=sz&&E.w>Math.max(45-s*4,20)){const tg=tgt(R,pb);
+  if(tg&&(mw>=locP(tg,380,pu,pb)*(1.2-s*.05)||mine.length>=amax-1)){
+   let tac=choose(mine);if(tac=='flank'&&D(R,tg)<650)tac='direct';
+   const op=G.op=Object.assign(base,{tac,tg:tg.id});
+   if(tac=='lure'){const pt=near(R,e=>e.team===0&&fight(e)&&land(e));
+    if(pt){const tw=bs.filter(b=>b.t=='tower'&&b.bp>=1).sort((a,b)=>D(a,pt)-D(b,pt))[0],d=Math.max(D(R,pt),400);
+     op.lz=tw?{x:tw.x,y:tw.y}:J(R,30);op.bp=fix(lp(R,pt,Math.max(.05,(d-200)/d),0),R);
+     const bt=mine.slice().sort((a,b)=>U[b.t].s-U[a.t].s||b.hp-a.hp).slice(0,3+lv);op.b=bt.map(u=>u.id);op.ph='b';
+     mine.forEach(u=>{if(op.b.includes(u.id))mv(u,op.bp.x,op.bp.y,1);else mvT(u,op.lz,70)})}else op.tac=tac='direct'}
+   if(tac=='flank'){const off=330+lv*30,sm=mine.slice().sort((a,b)=>a.t<b.t?-1:1);
+    op.wp=[fix(lp(R,tg,.7,off),R),fix(lp(R,tg,.7,-off),R)];op.ph='w';op.g=[sm.filter((u,i)=>i%2==0).map(u=>u.id),sm.filter((u,i)=>i%2).map(u=>u.id)];
+    op.g.forEach((g,k)=>g.forEach(i=>mvT(byId.get(i),op.wp[k],45,1)));toast('⚠ ศัตรูแบ่งทัพโอบข้างแล้ว!')}
+   else if(op.tac=='direct'){mine.forEach(u=>goT(u,tg,40));toast('⚠ ศัตรูยกทัพมาแล้ว!')}
+   E.nw++;E.w=0}}
+ return true}catch(e){console.error('AWI',e);return false}};
+
+/* ---------- 5. Difficulty Evolution: เมนู + ผูกกับวงจรเกม ---------- */
+const pk=()=>G.pick<0?'อัตโนมัติ (ตามด่าน)':LI[G.pick]+' '+LN[G.pick];
+window.awiCycle=()=>{G.pick=G.pick>=3?-1:G.pick+1;try{localStorage.setItem(KEY+'P',G.pick)}catch(e){}setLv();menu()};
+{const _m=menu;menu=function(sub){const r=_m.apply(this,arguments);try{if(!sub){const g=document.querySelector('#menu>div');if(g)g.insertAdjacentHTML('beforeend',`<button onclick="awiCycle()">🧠 AI ศัตรู: ${pk()}</button>`)}}catch(e){}return r}}
+{const _i=init;init=function(){const r=_i.apply(this,arguments);try{G.O={sn:0,cs:0,rs:0,ms:0,hs:0,wm:0,t1:0,n:0};G.op=null;G.rd=[];G.rt=0;G.lw=G.ll=0;G.la=-99;setLv();G.sz=G.lv?1:1.25;
+  const nt=document.querySelector('#md .note');if(nt)nt.insertAdjacentHTML('afterend',`<p class='note'>🧠 สมองศัตรู: ${LI[G.lv]} <b>${LN[G.lv]}</b>${G.pick<0?' (ปรับตามด่าน)':''}${M.g?' • จดจำสไตล์การรบของคุณจาก '+M.g+' ศึก':''}</p>`)}catch(e){console.error(e)}return r}}
+{const _e=end;end=function(w){try{learn(w)}catch(e){}return _e.apply(this,arguments)}}
+}catch(err){console.warn('AWI',err)}})();
 </script>
 </body></html>
