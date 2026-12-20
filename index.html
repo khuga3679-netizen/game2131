@@ -752,7 +752,7 @@ let q=$('qb');if(q&&sel[0]&&sel[0].k=='b')q.innerHTML=sel[0].bp<1?'ก่อส�
 let m=$('mk');if(m)m.textContent=`ราคาตลาด — ข้าว ×${price[0].toFixed(2)} ไม้ ×${price[1].toFixed(2)}${car.length?' • คาราวานกำลังเดินทาง '+car.length:''}`;
 alUI();[['sq',40],['sw',30],['se',SC().e]].forEach(([i,c])=>$(i).classList.toggle('off',mana<c))}
 let pfN=0,pfS=0,pfLast=0;function perfTick(t){const d=t-pfLast;pfLast=t;if(d>100||d<=0||document.hidden||pause)return;pfS+=d;if(++pfN>=100){const a=pfS/pfN;pfN=0;pfS=0;if(a>25&&RSc>.55){RSc=Math.max(.55,RSc-.15);rz();toast('⚡ ลดความละเอียดภาพอัตโนมัติเพื่อให้เกมลื่นขึ้น')}}}
-let pdc=0;const OVL=['menu','md','qs','wm'];const ovOn=()=>{for(const i of OVL){const e=document.getElementById(i);if(e&&e.style.display&&e.style.display!='none')return true}return false};let last=0;function loop(t){perfTick(t);let dt=Math.min(.05,(t-last)/1000)*gs;last=t;if(!pause)sim(dt);
+let pdc=0;const OVL=['menu','md','qs','wm'];const ovOn=()=>{for(const i of OVL){const e=document.getElementById(i);if(e&&e.style.display&&e.style.display!='none')return true}return false};let last=0;function loop(t){perfTick(t);let dt=Math.min(.05,(t-last)/1000)*gs;last=t;if(!pause){const n=Math.ceil(gs/2);for(let i=0;i<n;i++)sim(dt/n)}
 let sp=12/Z;if(!pause){const ic=mx<=W&&my<=H;if(keys.arrowleft||(ic&&mx<6))cam.x-=sp;if(keys.arrowright||(ic&&mx>W-6))cam.x+=sp;if(keys.arrowup||(ic&&my<6&&my>0))cam.y-=sp;if(keys.arrowdown||(ic&&my>H-6))cam.y+=sp}
 cam.x=Math.max(-50,Math.min(MW*T-W/Z+50,cam.x));cam.y=Math.max(-60,Math.min(MH*T-H/Z+24/Z,cam.y));
 if(ents){if(!pause||(pdc=(pdc+1)%12)==0||!ovOn())draw();if((mmt-=1)<=0){mmt=15;mini();hud()}}requestAnimationFrame(loop)}
@@ -1730,6 +1730,10 @@ const pw=mk('div','ra-pw ra-box','<i id="ra-pwb"></i><span id="ra-pwt">👥</spa
 const main=mk('div','ra-main');pn.classList.add('ra-box');main.append(pw,pn);
 bot.append(hd,ov,chips,stat,radar,tools,main);
 const rz0=bot.querySelector('#botR');if(rz0)bot.appendChild(rz0);
+
+/* ---------- ความเร็วเกม x1 → x2 → x4 → x6 ---------- */
+const SPD=[1,2,4,6];
+spd=function(){gs=SPD[(SPD.indexOf(gs)+1)%SPD.length];$('sd').textContent='⏩ '+gs+'x'};
 
 /* ---------- ปุ่มซ่อม / ขาย ---------- */
 function ra2Repair(){
