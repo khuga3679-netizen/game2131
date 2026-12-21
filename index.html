@@ -478,7 +478,7 @@ const LY={r:1,b:2,u:3};let SG=null;
 function bsg(){SG=new Map();for(const e of ents){if(e.k=='u'||e.t=='farm')continue;let h=e.k=='b'?e.sz/2+4:(e.sz||26)*.3+5;let x0=Math.floor((e.x-h)/T),x1=Math.floor((e.x+h)/T),y0=Math.floor((e.y-h)/T),y1=Math.floor((e.y+h)/T);for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){let k=y*MW+x,l=SG.get(k);if(!l)SG.set(k,l=[]);l.push(e)}}}
 function ins(e,x,y){if(e.k=='b'){let h=e.sz*.34;return Math.abs(x-e.x)<h&&Math.abs(y-e.y)<h}let r=(e.sz||26)*.3+5;return(x-e.x)**2+(y-e.y)**2<r*r}
 function ok(u,x,y){let a=x/T|0,b=y/T|0;if(a<0||b<0||a>=MW||b>=MH)return 0;if(U[u.t].sea)return map[b*MW+a]==2;if(map[b*MW+a]==2)return 0;if(u.t=='worker'||u.t=='builder')return 1;let l=SG&&SG.get(b*MW+a);if(l)for(const e of l)if(e.hp!==0&&ins(e,x,y)&&!ins(e,u.x,u.y))return 0;return 1}
-function stepRaw(u,tx,ty,dt){let d=U[u.t],a=Math.atan2(ty-u.y,tx-u.x),sp=Math.min(d.s*60*dt*(u.fm==3?1.15:1)*(u.t=='sword'&&u.sh==1?.75:1)*(u.team===0?BF.sp*(BF.spx[u.t]||1):1)*tmul(u),Math.hypot(tx-u.x,ty-u.y));
+function stepRaw(u,tx,ty,dt){let d=U[u.t],a=Math.atan2(ty-u.y,tx-u.x),sp=Math.min(d.s*60*dt*FSPD(u)*(u.t=='sword'&&u.sh==1?.75:1)*(u.team===0?BF.sp*(BF.spx[u.t]||1):1)*tmul(u),Math.hypot(tx-u.x,ty-u.y));
 let sd=u.sd||1;for(const da of[0,.5*sd,-.5*sd,1,-1,1.6*sd,-1.6*sd,2.3,-2.3]){let nx=u.x+Math.cos(a+da)*sp,ny=u.y+Math.sin(a+da)*sp;if(ok(u,nx,ny)){u.x=nx;u.y=ny;u.stk=0;return 1}}u.stk=(u.stk||0)+dt;u.sd=-sd;if(u.stk>1.5&&u.dst&&!u.tg&&!u.jt&&!u.build&&!u.cap){u.dst=null;u.stk=0}return 0}
 /* ===== หาทางเดินอ้อมสิ่งกีดขวาง (A*) ===== */
 function pblk(sea,a,b){if(a<0||b<0||a>=MW||b>=MH)return 1;let w=map[b*MW+a]==2;if(sea)return w?0:1;if(w)return 1;let l=SG&&SG.get(b*MW+a);if(l){let cx=a*T+T/2,cy=b*T+T/2;for(const e of l)if(e.hp!==0&&ins(e,cx,cy))return 1}return 0}
@@ -510,9 +510,9 @@ function step(u,tx,ty,dt){
  if(ds>T*1.3&&(!mv||u.pa>.6)&&u.pc<=0&&u.t!='worker'&&u.t!='builder'){u.pc=.8;u.pa=0;u.pd=ds;let p=findPath(u,tx,ty);if(p&&p.length){u.pth={k:key,p};u.stk=0}}
  return mv}
 function seek(u,rad){if(truce>0)return null;let b=null,bd=1e9;for(const e of ents){if(e.k=='r'||e.team===u.team||e.hp<=0)continue;if(e.dg)continue;if(e.team===1&&u.team===0&&!see(e.x,e.y))continue;if(e.k=='u'&&hf(e))continue;let d=D(u,e)-(e.sz||0)/2;if(d>rad)continue;d+=e.k=='b'?80:0;if(d<bd){bd=d;b=e}}return b}
-function hit(a,t,dmg){let dm=dmg||(a.k=='u'?U[a.t].a:B[a.t].atk);if(a.fm==1)dm*=1.3;if(t.k=='b'&&a.k=='u'&&U[a.t].big)dm*=2;dm*=CT[a.t+t.t]||1;if(t.k=='b'&&a.t=='scout')dm*=.4;
+function hit(a,t,dmg){let dm=dmg||(a.k=='u'?U[a.t].a:B[a.t].atk);dm*=FPUSH(a);if(t.k=='b'&&a.k=='u'&&U[a.t].big)dm*=2;dm*=CT[a.t+t.t]||1;if(t.k=='b'&&a.t=='scout')dm*=.4;
 
-dm*=t.fm==0?.75:t.fm==2?.85:t.fm==3?.95:1;if(a.k=='u'&&a.t=='sword')dm*=a.sh==1?.55:1.3;if(t.k=='u'&&t.t=='sword'&&t.sh==1)dm*=(a.k=='b'||U[a.t].r>60)?.45:.6;a.af=performance.now()+300;dm*=tdm(a,t);if(a.team===0&&a.k=='u')dm*=BF.dm*(BF.dmx[a.t]||1);if(t.team===0)dm*=BF.df;if(a.k=='u')dm*=1+(a.rk||0)*.25;t.hp-=dm;if(t.hp<=0&&!t.dd&&a.k=='u'){t.dd=1;a.kills=(a.kills||0)+1;let r=a.kills>=(sk(0,2)?5:8)?2:a.kills>=(sk(0,2)?2:3)?1:0;if(r>(a.rk||0)){a.rk=r;a.mx*=1.25;a.hp=a.mx;if(a.team===0)toast(r==2?'⭐⭐ หน่วยกลายเป็นยอดฝีมือ!':'⭐ หน่วยเลื่อนยศ')}}
+dm*=FDEF(a,t);if(a.k=='u'&&a.t=='sword')dm*=a.sh==1?.55:1.3;if(t.k=='u'&&t.t=='sword'&&t.sh==1)dm*=(a.k=='b'||U[a.t].r>60)?.45:.6;a.af=performance.now()+300;dm*=tdm(a,t);if(a.team===0&&a.k=='u')dm*=BF.dm*(BF.dmx[a.t]||1);if(t.team===0)dm*=BF.df;if(a.k=='u')dm*=1+(a.rk||0)*.25;t.hp-=dm;if(t.hp<=0&&!t.dd&&a.k=='u'){t.dd=1;a.kills=(a.kills||0)+1;let r=a.kills>=(sk(0,2)?5:8)?2:a.kills>=(sk(0,2)?2:3)?1:0;if(r>(a.rk||0)){a.rk=r;a.mx*=1.25;a.hp=a.mx;if(a.team===0)toast(r==2?'⭐⭐ หน่วยกลายเป็นยอดฝีมือ!':'⭐ หน่วยเลื่อนยศ')}}
 if(a.k=='b'||U[a.t].r>60){fx.push({k:'l',x:a.x,y:a.y,x2:t.x,y2:t.y,t:.15,c:a.team?'#f66':'#ff8'});if(a.t=='mage')fxs('mg',t.x,t.y,.5,.5)}else if(Math.random()<.6)fxs('sl',t.x,t.y-10,.5,.35);}
 function gather(u,dt){
 if(u.cn>=BF.cap){let h=near(u,e=>e.k=='b'&&e.team===0&&(e.t=='hall'||e.t=='depot')&&e.bp>=1);if(!h){u.jt=null;return}
@@ -528,7 +528,7 @@ if(u.tg&&(u.tg.hp<=0||(u.tg.dg&&u.tg.team!==u.team)||(d.heal&&u.tg.hp>=u.tg.mx))
 if(!u.tg&&u.sc<=0&&u.t!='worker'&&u.t!='builder'){u.sc=.35;
 if(d.heal){let w=near(u,e=>e.k=='u'&&e.team===u.team&&e!==u&&e.hp<e.mx*.95&&D(u,e)<160);u.tg=w}
 else if(u.team===1||!u.dst||u.ac){u.tg=seek(u,u.ac||u.team===1?230:(d.r>60?d.r+40:150))}}
-if(u.tg){let t=u.tg,dd=D(u,t)-(t.sz||0)/2,rr=d.r*(u.fm==2&&d.r>60?1.15:1);
+if(u.tg){let t=u.tg,dd=D(u,t)-(t.sz||0)/2,rr=d.r;
 if(!u.ord&&!d.heal&&D(u,t)>340){u.tg=null;return}
 if(dd<=rr){if(d.heal){t.hp=Math.min(t.mx,t.hp+14*dt*HR);if(Math.random()<.03)fxs('hl',t.x,t.y,.6,.7)}else if(u.cd<=0){u.cd=(t.k=='b'&&d.big?1.4:1)/(u.team===0?BF.as*(BF.asx[u.t]||1):1);hit(u,t)}}else step(u,t.x,t.y,dt);return}
 if(u.dst){step(u,u.dst.x,u.dst.y,dt);if(u.dst&&Math.hypot(u.dst.x-u.x,u.dst.y-u.y)<6)u.dst=null}}
@@ -642,13 +642,8 @@ function order(us,tx,ty,ac){us=us.filter(u=>u.k=='u');let n=us.length;if(!n)retu
 let cx=us.reduce((s,u)=>s+u.x,0)/n,cy=us.reduce((s,u)=>s+u.y,0)/n,ang=Math.atan2(ty-cy,tx-cx);if(Math.hypot(tx-cx,ty-cy)<30){let h=ents.find(e=>e.t=='hall'&&e.team===1);ang=h?Math.atan2(h.y-ty,h.x-tx):0}
 if(n<3){us.forEach((u,i)=>{u.fm=-1;u.dst={x:tx+(i%3-1)*20,y:ty+(i/3|0)*20}});return}
 let ca=Math.cos(ang),sa=Math.sin(ang),Pn=(l,b)=>({x:tx-sa*l-ca*b,y:ty+ca*l-sa*b});
-us.sort((a,b)=>U[a.t].r-U[b.t].r);us.forEach((u,i)=>{let p;
-if(F==0){let c=Math.ceil(n/2);p=Pn((i%c-(c-1)/2)*24,(i/c|0)*24)}
-else if(F==1){let r=0,k=i;while(k>r){k-=r+1;r++}p=Pn((k-r/2)*24,r*22)}
-else if(F==2){let rg=U[u.t].r>60||U[u.t].heal,R=26+n*3,a=Math.PI*2*i/n;p={x:tx+Math.cos(a)*R*(rg?.45:1),y:ty+Math.sin(a)*R*(rg?.45:1)}}
-else p={x:tx+rnd(-1,1)*(24+n*3),y:ty+rnd(-1,1)*(24+n*3)};
-u.dst=p;u.fm=F})}
-function fmt(i){F=i;let us=sel.filter(u=>u.k=='u');if(us.length>2){let n=us.length,cx=us.reduce((s,u)=>s+u.x,0)/n,cy=us.reduce((s,u)=>s+u.y,0)/n;order(us,cx,cy,0);toast(['▭ หน้ากระดาน: รับดาเมจ -25%','▲ ลิ่ม: โจมตี +30%','◯ วงล้อม: พลธนูอยู่ใน ระยะ +15%','∴ กระจาย: เคลื่อนที่เร็ว +15%'][i])}sig=''}
+us.sort((a,b)=>U[a.t].r-U[b.t].r);let sl=FSLOTS(F,n);us.forEach((u,i)=>{let s=sl[i],p=Pn(s.l,s.b);u.dst=p;u.fm=F;u.fh=ang;u.fn=n})}
+function fmt(i){F=i;let us=sel.filter(u=>u.k=='u');if(us.length>2){let n=us.length,cx=us.reduce((s,u)=>s+u.x,0)/n,cy=us.reduce((s,u)=>s+u.y,0)/n;order(us,cx,cy,0);toast(FDB[i].ic+' '+FDB[i].th+' ('+FDB[i].zh+') • ป้องกัน หน้า/ข้าง/หลัง '+[FM(i,n).D.f,FM(i,n).D.s,FM(i,n).D.r].map(v=>Math.round(v*100)).join('/'))}sig=''}
 function am(){mode={am:1};toast('คลิกเลือกจุดที่จะบุกโจมตี')}
 function shm(v){let us=sel.filter(u=>u.k=='u'&&u.t=='sword'&&u.team===0);if(!us.length)return;us.forEach(u=>{u.sh=v;u.af=0});sig='';toast(v?'🛡 ท่าป้องกัน: รับดาเมจ -40% (ลูกธนู/หอรบ -55%) ตีด้วยโล่แรงน้อยลง เดินช้าลง':'⚔ ท่าโจมตี: แทงดาบ โจมตี +30%')}
 function stp(){sel.forEach(u=>{if(u.k=='u'){u.dst=null;u.tg=null;u.jt=null;u.ac=0}})}
@@ -712,7 +707,7 @@ else if(s[0].k=='b'||s[0].k=='r'){let b=s[0],d=B[b.t];
    a+=G('จัดการ',bt('💰 ขายอาคาร','sellB()',0,'คืน 50%'))}
   h=I(`${d.g} ${d.n}`,(b.bp<1?'กำลังก่อสร้าง...':'')+`<div id="qb"></div>`+(own&&BFD[b.t]?'<br>✨ '+(b.bp<1?'เมื่อสร้างเสร็จได้บัพ: ':'บัพ: ')+BFD[b.t].d+' (สร้างซ้ำไม่ทับกัน)':'')+(own&&b.bp>=1&&b.t!='farm'&&b.t!='house'?'<br>คลิกขวา = ตั้งจุดรวมพล':''))+W(a||`<div class="hint"><span>อาคารของศัตรู</span></div>`)}}
 else{let cnt={};s.forEach(u=>cnt[u.t]=(cnt[u.t]||0)+1);
- h=I(Object.entries(cnt).map(([k,v])=>`${U[k].g} ${U[k].n} ×${v}`).join(' • '),`<div id="gi"></div>`)+W((s.every(u=>u.t=='builder'||u.t=='worker')?'':G('จัดทัพ',['▭ หน้ากระดาน','▲ ลิ่ม','◯ วงล้อม','∴ กระจาย'].map((n,i)=>`<button class="ab ${F==i?'on':''}" onclick="fmt(${i})">${n}<small>[${i+1}]</small></button>`).join(''))+G('คำสั่ง',bt('⚔ บุกโจมตี','am()',0,'A')+bt('■ หยุด','stp()',0,'X'))+(cnt.sword?G('ท่าทหารดาบโล่',[['⚔ โจมตี',0,'Z'],['🛡 ป้องกัน',1,'C']].map(([n,v,kk])=>`<button class="ab ${s.filter(u=>u.t=='sword').every(u=>(u.sh|0)==v)?'on':''}" onclick="shm(${v})">${n}<small>${kk}</small></button>`).join('')):''))+(cnt.worker?wui():'')+(cnt.builder?bld():''))}
+ h=I(Object.entries(cnt).map(([k,v])=>`${U[k].g} ${U[k].n} ×${v}`).join(' • '),`<div id="gi"></div>`)+W((s.every(u=>u.t=='builder'||u.t=='worker')?'':G('จัดทัพ',FDB.slice(0,4).map(f=>f.ic+' '+f.th).map((n,i)=>`<button class="ab ${F==i?'on':''}" onclick="fmt(${i})">${n}<small>[${i+1}]</small></button>`).join('')+'<button class="ab" onclick="FLAB()">🔬 ค่ายกล</button>')+G('คำสั่ง',bt('⚔ บุกโจมตี','am()',0,'A')+bt('■ หยุด','stp()',0,'X'))+(cnt.sword?G('ท่าทหารดาบโล่',[['⚔ โจมตี',0,'Z'],['🛡 ป้องกัน',1,'C']].map(([n,v,kk])=>`<button class="ab ${s.filter(u=>u.t=='sword').every(u=>(u.sh|0)==v)?'on':''}" onclick="shm(${v})">${n}<small>${kk}</small></button>`).join('')):''))+(cnt.worker?wui():'')+(cnt.builder?bld():''))}
 $('pn').innerHTML=h}
 function dipUI(){pause=1;let a=pw(0),b=pw(1),v=a>=b*1.6&&rel>=45;$('md').style.display='grid';
 $('md').innerHTML=`<div><h2>🤝 ราชสำนัก: ${CS.e}</h2><p>สัมพันธ์: ${'█'.repeat(rel/10|0)}${'░'.repeat(10-(rel/10|0))} ${rel|0}/100<br>สถานะ: ${truce>0?'🕊 สงบศึก อีก '+(truce|0)+' วินาที'+(pact?' • มีสนธิสัญญาการค้า':''):'⚔ ภาวะสงคราม'}<br>กำลังรบ: เรา ${a|0} / ศัตรู ${b|0}</p>
@@ -1981,5 +1976,96 @@ window.awiCycle=()=>{G.pick=G.pick>=3?-1:G.pick+1;try{localStorage.setItem(KEY+'
   const nt=document.querySelector('#md .note');if(nt)nt.insertAdjacentHTML('afterend',`<p class='note'>🧠 สมองศัตรู: ${LI[G.lv]} <b>${LN[G.lv]}</b>${G.pick<0?' (ปรับตามด่าน)':''}${M.g?' • จดจำสไตล์การรบของคุณจาก '+M.g+' ศึก':''}</p>`)}catch(e){console.error(e)}return r}}
 {const _e=end;end=function(w){try{learn(w)}catch(e){}return _e.apply(this,arguments)}}
 }catch(err){console.warn('AWI',err)}})();
+</script>
+<script id="formation">
+/* ===== ระบบจัดกระบวนทัพ (Military Formation System) =====
+   เพิ่มค่ายกลใหม่: FDB.push({id,th,zh,ic,gen:(n,S)=>[{l,b,f}],sp,pros,cons})
+   l=ซ้าย/ขวา  b=ลึกไปด้านหลัง (0=หน้าสุด)  f=ทิศที่หน่วยหันหน้า (0=หน้า, ±1.57=ข้าง, 3.14=หลัง)
+   คุณสมบัติทุกอย่างคำนวณจากพิกัดหน่วย ไม่ได้กำหนดตายตัว */
+(()=>{
+const S0=24,PI=Math.PI,wrap=a=>{while(a>PI)a-=2*PI;while(a<-PI)a+=2*PI;return a},cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+const out=p=>{p.f=Math.atan2(p.l,-p.b);return p};
+const blk=(cl_,cb,k,w,S,f)=>{const a=[];for(let i=0;i<k;i++)a.push({l:cl_+((i%w)-(Math.min(w,k)-1)/2)*S,b:cb+(i/w|0)*S,f});return a};
+const ring=(a,n,R,off)=>{for(let i=0;i<n;i++){const t=2*PI*i/n+(off||0);a.push(out({l:Math.sin(t)*R,b:-Math.cos(t)*R}))}};
+window.FDB=[
+{id:'sq',th:'ค่ายกลสี่เหลี่ยม',zh:'方阵',ic:'▭',gen:(n,S)=>{const w=Math.ceil(Math.sqrt(n)),rows=Math.ceil(n/w),a=[];for(let i=0;i<n;i++){const c=i%w,r=i/w|0;let f=0;if(r==rows-1&&rows>1)f=PI;else if(c==0&&r>0)f=-1.57;else if(c==w-1&&r>0)f=1.57;a.push({l:(c-(w-1)/2)*S,b:r*S,f})}return a},
+ pros:'หน่วยขอบหันออกทั้งสี่ด้าน แนวแน่น ป้องกันรอบด้านได้ดี',cons:'ก้อนใหญ่ เคลื่อนช้า หมุนทั้งก้อนยาก และกำลังไม่พุ่งรวมเป็นจุด'},
+{id:'arrow',th:'ค่ายกลหัวลูกศร',zh:'锋矢阵',ic:'▲',gen:(n,S)=>{const mw=Math.max(3,Math.ceil(Math.sqrt(n*1.2))),a=[];let r=0;while(a.length<n){const k=Math.min(r+1,mw);for(let j=0;j<k&&a.length<n;j++)a.push({l:(j-(k-1)/2)*S*.95,b:r*S*.9,f:0});r++}return a},
+ pros:'รวมกำลังหน้าเป็นจุดเดียว แรงทลายแนวสูง',cons:'ด้านข้างบางและทุกหน่วยหันหน้าไปข้างหน้า ถูกตีข้างเสียเปรียบ'},
+{id:'circle',th:'ค่ายกลวงกลม',zh:'圆阵',ic:'◯',gen:(n,S)=>{const a=[],n1=n<=14?n:Math.ceil(n*.65),n2=n-n1;ring(a,n1,Math.max(S,n1*S*1.05/6.283));if(n2)ring(a,n2,Math.max(S*.8,n2*S*1.05/6.283),.3);return a},
+ pros:'หันออกทุกทิศ มีแนวป้องกันทุกด้าน',cons:'ความหนาแน่นแต่ละด้านไม่พอ วงบางแตกได้ ยิงพลธนูในวงได้จำกัด'},
+{id:'crane',th:'ค่ายกลปีกกระเรียน',zh:'鹤翼阵',ic:'⋀',sp:1,gen:(n,S)=>{const nb=Math.ceil(n*.3),a=blk(0,S*1.4,nb,3,S,0);for(let j=0;j<n-nb;j++){const sd=j&1?1:-1,k=j>>1;a.push({l:sd*(S*1.6+k*S*1.35),b:S*1.4-k*S*.45,f:0})}return a},
+ pros:'ปีกกว้าง ควบคุมพื้นที่ด้านข้างและโอบได้',cons:'กินพื้นที่กว้าง หน่วยห่างกัน กลางทัพบาง'},
+{id:'bagua',th:'ค่ายกลแปดทิศ',zh:'八阵图',ic:'✲',gen:(n,S)=>{const c=Math.max(1,Math.ceil(n/9)),a=blk(0,0,c,Math.ceil(Math.sqrt(c)),S*.85,0),rest=n-c,R=S*(2+Math.sqrt(n)*.5);for(let g=0;g<8;g++){const m=Math.floor(rest/8)+(g<rest%8?1:0),t=g*PI/4,w=Math.max(1,Math.round(Math.sqrt(m)));for(let i=0;i<m;i++)a.push({l:Math.sin(t)*R+((i%w)-(w-1)/2)*S*.8,b:-Math.cos(t)*R+(i/w|0)*S*.8,f:t})}return a.slice(0,n)},
+ pros:'แปดกลุ่มรอบแกนกลาง หันออกทุกทิศ ช่วยเสริมกันได้',cons:'มีช่องว่างระหว่างกลุ่ม ใช้พื้นที่มาก แต่ละกลุ่มเล็กรับแรงปะทะเดี่ยว'},
+{id:'arhat',th:'ค่ายกลอรหันต์',zh:'罗汉阵',ic:'◎',gen:(n,S)=>{const s=S*.85,a=[{l:0,b:0,f:0}];let k=1;while(a.length<n){const r=k*s,m=Math.max(6,Math.floor(6.283*r/s));for(let i=0;i<m&&a.length<n;i++){const t=2*PI*i/m;a.push(out({l:Math.sin(t)*r,b:-Math.cos(t)*r}))}k++}return a},
+ pros:'หนาทึบหลายชั้นทุกทิศ ทะลวงยาก',cons:'อัดแน่นมาก ช้า ขยับ/เปลี่ยนรูปยาก'},
+{id:'moon',th:'ค่ายกลจันทร์เสี้ยว',zh:'偃月阵',ic:'☾',gen:(n,S)=>{const m=Math.ceil(n/2),hw=Math.max(S*2,n*S*.32),A=hw*.55,a=[];for(let i=0;i<n;i++){const k=i>>1,l=((k/Math.max(1,m-1))*2-1)*hw;a.push({l,b:A*(1-(l/hw)**2)+(i&1)*S*.9,f:0})}return a},
+ pros:'ปีกสองข้างยื่นหน้า คุมพื้นที่หน้าและข้าง',cons:'ส่วนโค้งต้องคงระยะ ถ้าเสียรูปจะเกิดช่องว่าง'},
+{id:'fish',th:'ค่ายกลเกล็ดปลา',zh:'鱼鳞阵',ic:'⬡',gen:(n,S)=>{const w=Math.ceil(Math.sqrt(n*1.4)),a=[];for(let i=0;i<n;i++){const r=i/w|0,c=i%w;a.push({l:(c-(w-1)/2)*S*.9+(r&1)*S*.45,b:r*S*.75,f:c==0?-1.4:c==w-1?1.4:0})}return a},
+ pros:'แถวเหลื่อมซ้อนแน่น ด้านหน้าหนา หน่วยปลายแถวหันป้องกันข้าง',cons:'ลึกและแน่น เปลี่ยนทิศช้า ด้านหลังไม่มีผู้หัน'},
+{id:'snake',th:'ค่ายกลงูยาว',zh:'长蛇阵',ic:'〰',gen:(n,S)=>Array.from({length:n},(_,i)=>({l:Math.sin(i*.7)*7,b:i*S*.9,f:0})),
+ pros:'แนวต่อเนื่อง ใช้พื้นที่ยาว ผ่านทางแคบได้',cons:'กว้างแค่หน่วยเดียว บางทั้งหน้า/ข้าง/หลัง เปลี่ยนทิศทั้งแนวยาก'},
+{id:'goose',th:'ค่ายกลปีกห่าน',zh:'雁行阵',ic:'⟋',gen:(n,S)=>Array.from({length:n},(_,i)=>{const k=i>>1;return{l:(k-n/4)*S*1.1+(i&1)*S*.5,b:k*S*.7+(i&1)*S*.9,f:0}}),
+ pros:'แนวเฉียงเหลื่อมกัน เข้าปะทะทีละช่วง ใช้ภูมิประเทศได้',cons:'ปลายเฉียงเปิดโล่ง ด้านข้างบาง'},
+{id:'circ2',th:'ค่ายกลปีกพยัคฆ์',zh:'虎翼阵',ic:'⩔',gen:(n,S)=>{const nb=Math.ceil(n*.45),a=blk(0,0,nb,4,S,0);for(let j=0;j<n-nb;j++){const sd=j&1?1:-1,k=j>>1;a.push({l:sd*(S*2.6+k*S*.9),b:S*.4+k*S*.75,f:0})}return a},
+ pros:'แกนกลางหนา ปีกพับกลับรอหุบเป็นกรงเล็บ',cons:'ปีกสั้นและเฉียงถอยหลัง คุมพื้นที่ข้างน้อย'},
+{id:'dragon',th:'ค่ายกลมังกรบิน',zh:'龙飞阵',ic:'🐉',gen:(n,S)=>{const a=[{l:0,b:0,f:0},{l:-S*.5,b:S*.8,f:0},{l:S*.5,b:S*.8,f:0}];for(let i=3;i<n;i++){const k=(i-3)>>1,sd=i&1?1:-1;a.push({l:Math.sin(k*.6)*S*2.4+sd*S*.5,b:S*1.8+k*S,f:0})}return a.slice(0,n)},
+ pros:'ตัวคดเคี้ยวเลี้ยวได้คล่อง หัวพุ่งนำ',cons:'ตัวเป็นแนวบาง มีแต่หัวที่รับแรงปะทะ'},
+{id:'bird',th:'ค่ายกลนกโผบิน',zh:'鸟翔阵',ic:'⋁',gen:(n,S)=>{const nt=Math.floor(n*.15),a=[{l:0,b:0,f:0}];for(let j=1;j<n-nt;j++){const sd=j&1?1:-1,k=(j+1)>>1;a.push({l:sd*k*S*1.5,b:k*S*1.1,f:0})}for(let i=0;i<nt;i++)a.push({l:0,b:S*2.5+i*S*1.2,f:0});return a.slice(0,n)},
+ pros:'เบา กางปีกเร็ว เคลื่อนที่คล่อง',cons:'ปีกเป็นแนวเดี่ยวห่างกัน ช่องว่างมาก ทุกด้านบาง'},
+{id:'coil',th:'ค่ายกลอสรพิษขดตัว',zh:'蛇蟠阵',ic:'🌀',gen:(n,S)=>{const a=[];let t=0;for(let i=0;i<n;i++){const r=S*.6+t*S*.95/6.283;a.push(out({l:Math.sin(t)*r,b:-Math.cos(t)*r}));t+=S*.95/r}return a},
+ pros:'ขดแน่นลึก ป้องกันรอบทิศ',cons:'ปลายก้นหอยเป็นช่องเปิด เคลื่อนช้า'},
+{id:'lotus',th:'ค่ายกลดอกบัว',zh:'莲花阵',ic:'✿',gen:(n,S)=>{const c=Math.max(1,Math.ceil(n*.25)),a=blk(0,0,c,Math.ceil(Math.sqrt(c)),S*.9,0),rest=n-c,R=S*(2+Math.sqrt(c)*.9);for(let g=0;g<6;g++){const m=Math.floor(rest/6)+(g<rest%6?1:0);for(let i=0;i<m;i++){const tt=g*PI/3+((i-(m-1)/2)*S*.85/R),rr=R+(i&1)*S*.75;a.push(out({l:Math.sin(tt)*rr,b:-Math.cos(tt)*rr}))}}return a.slice(0,n)},
+ pros:'แกนกลางและกลีบหกทิศหันออก ช่วยกันรับ',cons:'ช่องระหว่างกลีบ แต่ละกลีบเล็ก'}];
+FDB.find(f=>f.id=='circ2').id='tiger';
+const slots=(id,n)=>{const f=FDB[id],P=f.gen(n,S0*(f.sp||1)).map(p=>({l:p.l,b:p.b,f:p.f||0})),ml=P.reduce((s,p)=>s+p.l,0)/P.length,mb=Math.min(...P.map(p=>p.b));P.forEach(p=>{p.l-=ml;p.b-=mb});return P};
+window.FSLOTS=(id,n)=>{const P=slots(id,n);P.forEach(p=>p.nb=P.filter(q=>q!==p&&Math.hypot(q.l-p.l,q.b-p.b)<S0*1.6).length);return P.sort((x,y)=>x.nb-y.nb||x.b-y.b)};
+/* คุณสมบัติจากรูปทรง: ความกว้าง/ลึก/หนาแน่น/คล่องตัว/ป้องกันแต่ละด้าน */
+const MC=new Map();
+window.FM=(id,n)=>{const k=id+':'+n;let m=MC.get(k);if(m)return m;const P=slots(id,n),S=S0;
+ const ls=P.map(p=>p.l),bs=P.map(p=>p.b),W=Math.max(...ls)-Math.min(...ls)+S,Dp=Math.max(...bs)+S;
+ const nb=P.reduce((s,p)=>s+P.filter(q=>q!==p&&Math.hypot(q.l-p.l,q.b-p.b)<S*1.6).length,0)/P.length,dens=Math.min(1,nb/6);
+ const el=Math.max(W,Dp)/Math.min(W,Dp),mob=cl(1.15-.5*dens,.5,1.15),turn=cl(1.1-.45*dens-.22*Math.log2(Math.max(1,el)),.15,1.1);
+ const face=(dl,db)=>{const lane=new Map(),phi=Math.atan2(dl,-db);P.forEach(p=>{const pr=Math.round((p.l*db-p.b*dl)/22),ds=p.l*dl+p.b*db;let e=lane.get(pr);if(!e)lane.set(pr,e={c:0,m:-1e9,p:null});e.c++;if(ds>e.m){e.m=ds;e.p=p}});
+  const ks=[...lane.keys()],span=Math.max(...ks)-Math.min(...ks)+1;let dep=0,rd=0;lane.forEach(e=>{dep+=Math.min(e.c,4)/4;rd+=Math.abs(wrap(e.p.f-phi))<1.22?1:0});dep/=lane.size;rd/=lane.size;
+  return Math.pow(dep,.6)*(lane.size/span)*Math.min(1,lane.size/(Math.sqrt(n)*.6))*(.25+.75*rd)};
+ const f=face(0,-1),s=(face(-1,0)+face(1,0))/2,r=face(0,1),a=Math.pow(f*s*s*r,.25);
+ const lead=P.filter(p=>p.b<=S*.6).length,push=cl(1.3-.45*lead/Math.sqrt(n),.9,1.3);
+ m={P,W,Dp,dens,mob,turn,spd:mob*(.8+.2*turn),D:{f,s,r,a},push,lead};MC.set(k,m);return m};
+/* ผลในเกม: ความเร็ว แรงปะทะ และการลดดาเมจตามทิศที่ถูกตี */
+const has=u=>u&&u.k=='u'&&u.fm>=0&&FDB[u.fm];
+window.FSPD=u=>has(u)?cl(FM(u.fm,u.fn||12).spd/.85,.55,1.25):1;
+window.FPUSH=a=>has(a)?FM(a.fm,a.fn||12).push:1;
+window.FDEF=(a,t)=>{if(!has(t))return 1;const m=FM(t.fm,t.fn||12),r=Math.abs(wrap(Math.atan2(a.y-t.y,a.x-t.x)-(t.fh||0)));return 1.25-.6*(r<.785?m.D.f:r<2.356?m.D.s:m.D.r)};
+/* ===== ห้องทดลองค่ายกล: ดูจากด้านบน เปรียบเทียบสองแบบ ===== */
+let FP=0,SA=2,SB=1,SN=24;
+const col=d=>`hsl(${Math.round(d*120)},70%,45%)`,pc=v=>Math.round(v*100);
+function paint(cv,id){const m=FM(id,SN),X=cv.getContext('2d'),w=cv.width,h=cv.height;X.clearRect(0,0,w,h);
+ const sc=Math.min((w-110)/m.W,(h-110)/m.Dp,1.7),cx=w/2,cy=h/2-m.Dp*sc/2+10,pt=p=>[cx+p.l*sc,cy+p.b*sc];
+ const zone=(x,y,ww,hh,d,t)=>{X.fillStyle=col(d)+'';X.globalAlpha=.28;X.fillRect(x,y,ww,hh);X.globalAlpha=1;X.fillStyle='#f3e6c8';X.font='11px sans-serif';X.textAlign='center';X.fillText(t+' '+pc(d),x+ww/2,y+hh/2+4)};
+ const x0=cx-m.W*sc/2,x1=cx+m.W*sc/2,y1=cy+m.Dp*sc;
+ zone(x0,cy-46,m.W*sc,36,m.D.f,'หน้า');zone(x0-52,cy,48,m.Dp*sc,m.D.s,'ซ้าย');zone(x1+4,cy,48,m.Dp*sc,m.D.s,'ขวา');zone(x0,y1+10,m.W*sc,30,m.D.r,'หลัง');
+ m.P.forEach(p=>{const [x,y]=pt(p);X.fillStyle='#4aa3ff';X.beginPath();X.arc(x,y,Math.max(3,5*sc),0,7);X.fill();X.strokeStyle='#fff';X.lineWidth=1.2;X.beginPath();X.moveTo(x,y);X.lineTo(x+Math.sin(p.f)*9*sc*.9,y-Math.cos(p.f)*9*sc*.9);X.stroke()});
+ X.fillStyle='#d4a446';X.font='12px sans-serif';X.fillText('↑ ทิศหน้า',cx,12)}
+const bar=(t,v,mx,c)=>`<div style="display:grid;grid-template-columns:96px 1fr 34px;gap:6px;align-items:center"><span>${t}</span><i style="height:8px;background:#fff2;border-radius:4px"><b style="display:block;height:8px;width:${cl(v/mx,0,1)*100}%;background:${c||'#d4a446'};border-radius:4px"></b></i><span>${v<2?pc(v):Math.round(v)}</span></div>`;
+function info(id){const m=FM(id,SN),f=FDB[id],ks=[['หน้า',m.D.f],['ข้าง',m.D.s],['หลัง',m.D.r]].sort((a,b)=>a[1]-b[1]);
+ return bar('ความกว้าง px',m.W,420)+bar('ความลึก px',m.Dp,420)+bar('ความหนาแน่น',m.dens,1)+bar('ความเร็วเดิน',m.spd,1.15)+bar('เปลี่ยนทิศ',m.turn,1.1)+bar('ป้องกันหน้า',m.D.f,1,col(m.D.f))+bar('ป้องกันข้าง',m.D.s,1,col(m.D.s))+bar('ป้องกันหลัง',m.D.r,1,col(m.D.r))+bar('รอบทิศ',m.D.a,1,col(m.D.a))+bar('แรงทลายหน้า',m.push-.8,.55)
+ +`<p style="margin:6px 0 2px">👍 ${f.pros}</p><p style="margin:2px 0">👎 ${f.cons}</p><p style="margin:2px 0;opacity:.8">📐 คำนวณได้: จุดอ่อนที่สุดคือด้าน${ks[0][0]} (${pc(ks[0][1])}) • หน่วยแนวหน้า ${m.lead} นาย</p>`}
+function cmp(){const a=FM(SA,SN),b=FM(SB,SN),fa=FDB[SA].th,fb=FDB[SB].th,mu=(x,y)=>x.push*(1.25-.6*y),r=(n,x,y,why)=>`<tr><td>${n}</td><td style="color:${x>=y?'#7d7':'#e66'}">${(x/y).toFixed(2)}×</td><td style="opacity:.8">${why}</td></tr>`;
+ return `<table style="width:100%;border-collapse:collapse;font-size:12.5px"><tr style="color:#d4a446"><td>สถานการณ์ (ดาเมจที่ A ทำได้ ÷ ที่ B ทำได้)</td><td>A:B</td><td>เหตุผลทางกายภาพ</td></tr>`
+ +r('ปะทะหน้าต่อหน้า',mu(a,b.D.f),mu(b,a.D.f),`แรงทลาย ${a.push.toFixed(2)} vs ${b.push.toFixed(2)} / หน้าป้องกัน ${pc(a.D.f)} vs ${pc(b.D.f)}`)
+ +r('A ตีข้าง B (B หันหน้ารับ A ไม่ทัน)',mu(a,b.D.s),mu(b,a.D.f),`ข้างของ B ป้องกันเพียง ${pc(b.D.s)}`)
+ +r('B ตีข้าง A',mu(a,b.D.f),mu(b,a.D.s),`ข้างของ A ป้องกันเพียง ${pc(a.D.s)}`)
+ +r('ความเร็ว / เข้าตำแหน่งก่อน',a.spd,b.spd,`ความเร็ว ${a.spd.toFixed(2)} vs ${b.spd.toFixed(2)} • เปลี่ยนทิศ ${a.turn.toFixed(2)} vs ${b.turn.toFixed(2)}`)+'</table>'}
+function render(){const o=document.getElementById('flab');if(!o)return;o.querySelector('#fnv').textContent=SN;[['A',SA],['B',SB]].forEach(([k,id])=>{paint(o.querySelector('#fc'+k),id);o.querySelector('#fi'+k).innerHTML=info(id)});o.querySelector('#fcmp').innerHTML=cmp()}
+window.FAP=k=>{FLAB();fmt(k?SB:SA)};
+window.FLAB=()=>{let o=document.getElementById('flab');if(o){o.remove();pause=FP;return}FP=pause;pause=1;o=document.createElement('div');o.id='flab';
+ o.style.cssText='position:fixed;inset:0;z-index:99;background:#000d;overflow:auto;padding:10px;color:#f3e6c8;font:13px/1.4 sans-serif';
+ const opts=i=>FDB.map((f,j)=>`<option value="${j}" ${j==i?'selected':''}>${f.ic} ${f.th} ${f.zh}</option>`).join(''),sty='style="width:100%;padding:5px;background:#3a2a18;color:inherit;border:1px solid #d4a446;border-radius:6px"';
+ const colm=(k,i)=>`<div style="background:#221a12;border:1px solid #5b3e14;border-radius:8px;padding:8px"><select id="fs${k}" ${sty}>${opts(i)}</select><canvas id="fc${k}" width="400" height="330" style="width:100%;background:#2c4a2a;border-radius:6px;margin:6px 0"></canvas><div id="fi${k}"></div><button ${sty} onclick="FAP(${k=='B'?1:0})">⚔ ใช้ค่ายกลนี้กับกองที่เลือก</button></div>`;
+ o.innerHTML=`<div style="max-width:960px;margin:auto"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px"><b style="color:#d4a446;font-size:16px">🔬 ห้องทดลองค่ายกล (มุมมองด้านบน)</b><span>กำลังพล <input id="fn" type="range" min="6" max="60" value="${SN}"> <b id="fnv"></b> <button onclick="FLAB()" style="padding:4px 10px">✕ ปิด</button></span></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px">${colm('A',SA)}${colm('B',SB)}</div><div id="fcmp" style="margin-top:8px;background:#221a12;border:1px solid #5b3e14;border-radius:8px;padding:8px"></div><p style="opacity:.7;font-size:12px">จุดฟ้า=ทหาร ขีดขาว=ทิศที่หันหน้า พื้นที่ข้างรูปคือความแข็งของด้านนั้น (เขียว=แข็ง แดง=อ่อน) ค่าทุกตัวคำนวณจากตำแหน่งหน่วยจริง</p></div>`;
+ document.body.appendChild(o);o.querySelector('#fsA').onchange=e=>{SA=+e.target.value;render()};o.querySelector('#fsB').onchange=e=>{SB=+e.target.value;render()};o.querySelector('#fn').oninput=e=>{SN=+e.target.value;render()};render()};
+})();
 </script>
 </body></html>
