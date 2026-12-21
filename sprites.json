@@ -1,0 +1,690 @@
+{
+ "pack": "02 สิ่งก่อสร้างและวัตถุ (buildings & objects)",
+ "count": 44,
+ "items": [
+  {
+   "file": "buildings/01_main/palace.png",
+   "name_th": "พระราชวัง",
+   "name_en": "palace",
+   "category": "อาคารหลัก",
+   "source_image": "IMG_17753.jpg",
+   "size_px": [
+    348,
+    220
+   ],
+   "ai_battle_sim_type": "hall",
+   "eras": {
+    "lv0_lanna": "buildings/01_main/palace.png",
+    "lv1_ww2": "eras/lv1_ww2/01_main/palace_lv1.png",
+    "lv2_mw": "eras/lv2_mw/01_main/palace_lv2.png",
+    "lv3_future": "eras/lv3_future/01_main/palace_lv3.png"
+   }
+  },
+  {
+   "file": "buildings/01_main/chedi.png",
+   "name_th": "เจดีย์",
+   "name_en": "chedi",
+   "category": "อาคารหลัก",
+   "source_image": "IMG_17753.jpg",
+   "size_px": [
+    231,
+    222
+   ],
+   "eras": {
+    "lv0_lanna": "buildings/01_main/chedi.png",
+    "lv1_ww2": "eras/lv1_ww2/01_main/chedi_lv1.png",
+    "lv2_mw": "eras/lv2_mw/01_main/chedi_lv2.png",
+    "lv3_future": "eras/lv3_future/01_main/chedi_lv3.png"
+   }
+  },
+  {
+   "file": "buildings/01_main/fortress.png",
+   "name_th": "ป้อมปราการ",
+   "name_en": "fortress",
+   "category": "อาคารหลัก",
+   "source_image": "IMG_17753.jpg",
+   "size_px": [
+    217,
+    218
+   ],
+   "eras": {
+    "lv0_lanna": "buildings/01_main/fortress.png",
+    "lv1_ww2": "eras/lv1_ww2/01_main/fortress_lv1.png",
+    "lv2_mw": "eras/lv2_mw/01_main/fortress_lv2.png",
+    "lv3_future": "eras/lv3_future/01_main/fortress_lv3.png"
+   }
+  },
+  {
+   "file": "buildings/01_main/city_hall.png",
+   "name_th": "ศาลากลาง",
+   "name_en": "city_hall",
+   "category": "อาคารหลัก",
+   "source_image": "IMG_17753.jpg",
+   "size_px": [
+    260,
+    220
+   ],
+   "eras": {
+    "lv0_lanna": "buildings/01_main/city_hall.png",
+    "lv1_ww2": "eras/lv1_ww2/01_main/city_hall_lv1.png",
+    "lv2_mw": "eras/lv2_mw/01_main/city_hall_lv2.png",
+    "lv3_future": "eras/lv3_future/01_main/city_hall_lv3.png"
+   }
+  },
+  {
+   "file": "buildings/01_main/market.png",
+   "name_th": "ตลาด",
+   "name_en": "market",
+   "category": "อาคารหลัก",
+   "source_image": "IMG_17753.jpg",
+   "size_px": [
+    232,
+    190
+   ],
+   "ai_battle_sim_type": "market",
+   "eras": {
+    "lv0_lanna": "buildings/01_main/market.png",
+    "lv1_ww2": "eras/lv1_ww2/01_main/market_lv1.png",
+    "lv2_mw": "eras/lv2_mw/01_main/market_lv2.png",
+    "lv3_future": "eras/lv3_future/01_main/market_lv3.png"
+   }
+  },
+  {
+   "file": "buildings/01_main/blacksmith.png",
+   "name_th": "โรงตีเหล็ก",
+   "name_en": "blacksmith",
+   "category": "อาคารหลัก",
+   "source_image": "IMG_17753.jpg",
+   "size_px": [
+    199,
+    217
+   ],
+   "eras": {
+    "lv0_lanna": "buildings/01_main/blacksmith.png",
+    "lv1_ww2": "eras/lv1_ww2/01_main/blacksmith_lv1.png",
+    "lv2_mw": "eras/lv2_mw/01_main/blacksmith_lv2.png",
+    "lv3_future": "eras/lv3_future/01_main/blacksmith_lv3.png"
+   }
+  },
+  {
+   "file": "buildings/02_military/troop_camp.png",
+   "name_th": "คอกทหาร",
+   "name_en": "troop_camp",
+   "category": "การทหาร",
+   "source_image": "IMG_17753.jpg",
+   "size_px": [
+    279,
+    163
+   ],
+   "eras": {
+    "lv0_lanna": "buildings/02_military/troop_camp.png",
+    "lv1_ww2": "eras/lv1_ww2/02_military/troop_camp_lv1.png",
+    "lv2_mw": "eras/lv2_mw/02_military/troop_camp_lv2.png",
+    "lv3_future": "eras/lv3_future/02_military/troop_camp_lv3.png"
+   }
+  },
+  {
+   "file": "buildings/02_military/elephant_stable.png",
+   "name_th": "คอกช้าง",
+   "name_en": "elephant_stable",
+   "category": "การทหาร",
+   "source_image": "IMG_17753.jpg",
+   "size_px": [
+    266,
+    164
+   ],
+   "eras": {
+    "lv0_lanna": "buildings/02_military/elephant_stable.png",
+    "lv1_ww2": "eras/lv1_ww2/02_military/elephant_stable_lv1.png",
+    "lv2_mw": "eras/lv2_mw/02_military/elephant_stable_lv2.png",
+    "lv3_future": "eras/lv3_future/02_military/elephant_stable_lv3.png"
+   }
+  },
+  {
+   "file": "buildings/02_military/horse_stable.png",
+   "name_th": "คอกม้า",
+   "name_en": "horse_stable",
+   "category": "การทหาร",
+   "source_image": "IMG_17753.jpg",
+   "size_px": [
+    232,
+    159
+   ],
+   "eras": {
+    "lv0_lanna": "buildings/02_military/horse_stable.png",
+    "lv1_ww2": "eras/lv1_ww2/02_military/horse_stable_lv1.png",
+    "lv2_mw": "eras/lv2_mw/02_military/horse_stable_lv2.png",
+    "lv3_future": "eras/lv3_future/02_military/horse_stable_lv3.png"
+   }
+  },
+  {
+   "file": "buildings/02_military/archery_range.png",
+   "name_th": "สนามยิงธนู",
+   "name_en": "archery_range",
+   "category": "การทหาร",
+   "source_image": "IMG_17753.jpg",
+   "size_px": [
+    236,
+    152
+   ],
+   "eras": {
+    "lv0_lanna": "buildings/02_military/archery_range.png",
+    "lv1_ww2": "eras/lv1_ww2/02_military/archery_range_lv1.png",
+    "lv2_mw": "eras/lv2_mw/02_military/archery_range_lv2.png",
+    "lv3_future": "eras/lv3_future/02_military/archery_range_lv3.png"
+   }
+  },
+  {
+   "file": "buildings/02_military/barracks.png",
+   "name_th": "โรงทหาร",
+   "name_en": "barracks",
+   "category": "การทหาร",
+   "source_image": "IMG_17753.jpg",
+   "size_px": [
+    225,
+    157
+   ],
+   "eras": {
+    "lv0_lanna": "buildings/02_military/barracks.png",
+    "lv1_ww2": "eras/lv1_ww2/02_military/barracks_lv1.png",
+    "lv2_mw": "eras/lv2_mw/02_military/barracks_lv2.png",
+    "lv3_future": "eras/lv3_future/02_military/barracks_lv3.png"
+   }
+  },
+  {
+   "file": "buildings/02_military/siege_workshop.png",
+   "name_th": "โรงชุดเครื่องศึก",
+   "name_en": "siege_workshop",
+   "category": "การทหาร",
+   "source_image": "IMG_17753.jpg",
+   "size_px": [
+    221,
+    158
+   ],
+   "eras": {
+    "lv0_lanna": "buildings/02_military/siege_workshop.png",
+    "lv1_ww2": "eras/lv1_ww2/02_military/siege_workshop_lv1.png",
+    "lv2_mw": "eras/lv2_mw/02_military/siege_workshop_lv2.png",
+    "lv3_future": "eras/lv3_future/02_military/siege_workshop_lv3.png"
+   }
+  },
+  {
+   "file": "buildings/03_economy/lumber_camp.png",
+   "name_th": "ค่ายตัดไม้",
+   "name_en": "lumber_camp",
+   "category": "เศรษฐกิจ",
+   "source_image": "IMG_17753.jpg",
+   "size_px": [
+    255,
+    143
+   ],
+   "eras": {
+    "lv0_lanna": "buildings/03_economy/lumber_camp.png",
+    "lv1_ww2": "eras/lv1_ww2/03_economy/lumber_camp_lv1.png",
+    "lv2_mw": "eras/lv2_mw/03_economy/lumber_camp_lv2.png",
+    "lv3_future": "eras/lv3_future/03_economy/lumber_camp_lv3.png"
+   }
+  },
+  {
+   "file": "buildings/03_economy/mine.png",
+   "name_th": "เหมืองแร่",
+   "name_en": "mine",
+   "category": "เศรษฐกิจ",
+   "source_image": "IMG_17753.jpg",
+   "size_px": [
+    228,
+    144
+   ],
+   "eras": {
+    "lv0_lanna": "buildings/03_economy/mine.png",
+    "lv1_ww2": "eras/lv1_ww2/03_economy/mine_lv1.png",
+    "lv2_mw": "eras/lv2_mw/03_economy/mine_lv2.png",
+    "lv3_future": "eras/lv3_future/03_economy/mine_lv3.png"
+   }
+  },
+  {
+   "file": "buildings/03_economy/rice_field.png",
+   "name_th": "นาข้าว",
+   "name_en": "rice_field",
+   "category": "เศรษฐกิจ",
+   "source_image": "IMG_17753.jpg",
+   "size_px": [
+    247,
+    139
+   ],
+   "ai_battle_sim_type": "farm",
+   "eras": {
+    "lv0_lanna": "buildings/03_economy/rice_field.png",
+    "lv1_ww2": "eras/lv1_ww2/03_economy/rice_field_lv1.png",
+    "lv2_mw": "eras/lv2_mw/03_economy/rice_field_lv2.png",
+    "lv3_future": "eras/lv3_future/03_economy/rice_field_lv3.png"
+   }
+  },
+  {
+   "file": "buildings/03_economy/granary.png",
+   "name_th": "ยุ้งฉาง",
+   "name_en": "granary",
+   "category": "เศรษฐกิจ",
+   "source_image": "IMG_17753.jpg",
+   "size_px": [
+    201,
+    158
+   ],
+   "eras": {
+    "lv0_lanna": "buildings/03_economy/granary.png",
+    "lv1_ww2": "eras/lv1_ww2/03_economy/granary_lv1.png",
+    "lv2_mw": "eras/lv2_mw/03_economy/granary_lv2.png",
+    "lv3_future": "eras/lv3_future/03_economy/granary_lv3.png"
+   }
+  },
+  {
+   "file": "buildings/03_economy/harbor.png",
+   "name_th": "ท่าเรือ",
+   "name_en": "harbor",
+   "category": "เศรษฐกิจ",
+   "source_image": "IMG_17753.jpg",
+   "size_px": [
+    252,
+    160
+   ],
+   "eras": {
+    "lv0_lanna": "buildings/03_economy/harbor.png",
+    "lv1_ww2": "eras/lv1_ww2/03_economy/harbor_lv1.png",
+    "lv2_mw": "eras/lv2_mw/03_economy/harbor_lv2.png",
+    "lv3_future": "eras/lv3_future/03_economy/harbor_lv3.png"
+   }
+  },
+  {
+   "file": "buildings/03_economy/warehouse.png",
+   "name_th": "คลังสินค้า",
+   "name_en": "warehouse",
+   "category": "เศรษฐกิจ",
+   "source_image": "IMG_17753.jpg",
+   "size_px": [
+    254,
+    159
+   ],
+   "ai_battle_sim_type": "depot",
+   "eras": {
+    "lv0_lanna": "buildings/03_economy/warehouse.png",
+    "lv1_ww2": "eras/lv1_ww2/03_economy/warehouse_lv1.png",
+    "lv2_mw": "eras/lv2_mw/03_economy/warehouse_lv2.png",
+    "lv3_future": "eras/lv3_future/03_economy/warehouse_lv3.png"
+   }
+  },
+  {
+   "file": "buildings/04_religion/spirit_house.png",
+   "name_th": "ศาลพระภูมิ",
+   "name_en": "spirit_house",
+   "category": "ศาสนาและพลังศักดิ์สิทธิ์",
+   "source_image": "IMG_17753.jpg",
+   "size_px": [
+    218,
+    148
+   ],
+   "eras": {
+    "lv0_lanna": "buildings/04_religion/spirit_house.png",
+    "lv1_ww2": "eras/lv1_ww2/04_religion/spirit_house_lv1.png",
+    "lv2_mw": "eras/lv2_mw/04_religion/spirit_house_lv2.png",
+    "lv3_future": "eras/lv3_future/04_religion/spirit_house_lv3.png"
+   }
+  },
+  {
+   "file": "buildings/04_religion/viharn.png",
+   "name_th": "วิหาร",
+   "name_en": "viharn",
+   "category": "ศาสนาและพลังศักดิ์สิทธิ์",
+   "source_image": "IMG_17753.jpg",
+   "size_px": [
+    251,
+    184
+   ],
+   "eras": {
+    "lv0_lanna": "buildings/04_religion/viharn.png",
+    "lv1_ww2": "eras/lv1_ww2/04_religion/viharn_lv1.png",
+    "lv2_mw": "eras/lv2_mw/04_religion/viharn_lv2.png",
+    "lv3_future": "eras/lv3_future/04_religion/viharn_lv3.png"
+   }
+  },
+  {
+   "file": "buildings/04_religion/altar.png",
+   "name_th": "แท่นบูชา",
+   "name_en": "altar",
+   "category": "ศาสนาและพลังศักดิ์สิทธิ์",
+   "source_image": "IMG_17753.jpg",
+   "size_px": [
+    226,
+    164
+   ],
+   "eras": {
+    "lv0_lanna": "buildings/04_religion/altar.png",
+    "lv1_ww2": "eras/lv1_ww2/04_religion/altar_lv1.png",
+    "lv2_mw": "eras/lv2_mw/04_religion/altar_lv2.png",
+    "lv3_future": "eras/lv3_future/04_religion/altar_lv3.png"
+   }
+  },
+  {
+   "file": "buildings/04_religion/fountain.png",
+   "name_th": "น้ำพุ",
+   "name_en": "fountain",
+   "category": "ศาสนาและพลังศักดิ์สิทธิ์",
+   "source_image": "IMG_17753.jpg",
+   "size_px": [
+    208,
+    156
+   ],
+   "eras": {
+    "lv0_lanna": "buildings/04_religion/fountain.png",
+    "lv1_ww2": "eras/lv1_ww2/04_religion/fountain_lv1.png",
+    "lv2_mw": "eras/lv2_mw/04_religion/fountain_lv2.png",
+    "lv3_future": "eras/lv3_future/04_religion/fountain_lv3.png"
+   }
+  },
+  {
+   "file": "buildings/04_religion/city_pillar.png",
+   "name_th": "เสาหลักเมือง",
+   "name_en": "city_pillar",
+   "category": "ศาสนาและพลังศักดิ์สิทธิ์",
+   "source_image": "IMG_17753.jpg",
+   "size_px": [
+    195,
+    159
+   ],
+   "eras": {
+    "lv0_lanna": "buildings/04_religion/city_pillar.png",
+    "lv1_ww2": "eras/lv1_ww2/04_religion/city_pillar_lv1.png",
+    "lv2_mw": "eras/lv2_mw/04_religion/city_pillar_lv2.png",
+    "lv3_future": "eras/lv3_future/04_religion/city_pillar_lv3.png"
+   }
+  },
+  {
+   "file": "buildings/04_religion/elephant_monument.png",
+   "name_th": "อนุสาวรีย์",
+   "name_en": "elephant_monument",
+   "category": "ศาสนาและพลังศักดิ์สิทธิ์",
+   "source_image": "IMG_17753.jpg",
+   "size_px": [
+    198,
+    154
+   ],
+   "eras": {
+    "lv0_lanna": "buildings/04_religion/elephant_monument.png",
+    "lv1_ww2": "eras/lv1_ww2/04_religion/elephant_monument_lv1.png",
+    "lv2_mw": "eras/lv2_mw/04_religion/elephant_monument_lv2.png",
+    "lv3_future": "eras/lv3_future/04_religion/elephant_monument_lv3.png"
+   }
+  },
+  {
+   "file": "buildings/05_defense/watchtower.png",
+   "name_th": "หอคอย",
+   "name_en": "watchtower",
+   "category": "การป้องกัน",
+   "source_image": "IMG_17753.jpg",
+   "size_px": [
+    161,
+    176
+   ],
+   "ai_battle_sim_type": "tower",
+   "eras": {
+    "lv0_lanna": "buildings/05_defense/watchtower.png",
+    "lv1_ww2": "eras/lv1_ww2/05_defense/watchtower_lv1.png",
+    "lv2_mw": "eras/lv2_mw/05_defense/watchtower_lv2.png",
+    "lv3_future": "eras/lv3_future/05_defense/watchtower_lv3.png"
+   }
+  },
+  {
+   "file": "buildings/05_defense/city_wall.png",
+   "name_th": "กำแพงเมือง",
+   "name_en": "city_wall",
+   "category": "การป้องกัน",
+   "source_image": "IMG_17753.jpg",
+   "size_px": [
+    200,
+    138
+   ],
+   "eras": {
+    "lv0_lanna": "buildings/05_defense/city_wall.png",
+    "lv1_ww2": "eras/lv1_ww2/05_defense/city_wall_lv1.png",
+    "lv2_mw": "eras/lv2_mw/05_defense/city_wall_lv2.png",
+    "lv3_future": "eras/lv3_future/05_defense/city_wall_lv3.png"
+   }
+  },
+  {
+   "file": "buildings/05_defense/city_gate.png",
+   "name_th": "ประตูเมือง",
+   "name_en": "city_gate",
+   "category": "การป้องกัน",
+   "source_image": "IMG_17753.jpg",
+   "size_px": [
+    218,
+    160
+   ],
+   "eras": {
+    "lv0_lanna": "buildings/05_defense/city_gate.png",
+    "lv1_ww2": "eras/lv1_ww2/05_defense/city_gate_lv1.png",
+    "lv2_mw": "eras/lv2_mw/05_defense/city_gate_lv2.png",
+    "lv3_future": "eras/lv3_future/05_defense/city_gate_lv3.png"
+   }
+  },
+  {
+   "file": "buildings/06_facilities/hospital.png",
+   "name_th": "โรงพยาบาล",
+   "name_en": "hospital",
+   "category": "สิ่งอำนวยความสะดวก",
+   "source_image": "IMG_17753.jpg",
+   "size_px": [
+    208,
+    151
+   ],
+   "eras": {
+    "lv0_lanna": "buildings/06_facilities/hospital.png",
+    "lv1_ww2": "eras/lv1_ww2/06_facilities/hospital_lv1.png",
+    "lv2_mw": "eras/lv2_mw/06_facilities/hospital_lv2.png",
+    "lv3_future": "eras/lv3_future/06_facilities/hospital_lv3.png"
+   }
+  },
+  {
+   "file": "buildings/06_facilities/repair_shop.png",
+   "name_th": "โรงซ่อมแซม",
+   "name_en": "repair_shop",
+   "category": "สิ่งอำนวยความสะดวก",
+   "source_image": "IMG_17753.jpg",
+   "size_px": [
+    210,
+    160
+   ],
+   "eras": {
+    "lv0_lanna": "buildings/06_facilities/repair_shop.png",
+    "lv1_ww2": "eras/lv1_ww2/06_facilities/repair_shop_lv1.png",
+    "lv2_mw": "eras/lv2_mw/06_facilities/repair_shop_lv2.png",
+    "lv3_future": "eras/lv3_future/06_facilities/repair_shop_lv3.png"
+   }
+  },
+  {
+   "file": "buildings/07_special/bridge.png",
+   "name_th": "สะพาน",
+   "name_en": "bridge",
+   "category": "สะพานและสิ่งก่อสร้างพิเศษ",
+   "source_image": "IMG_17753.jpg",
+   "size_px": [
+    210,
+    139
+   ],
+   "eras": {
+    "lv0_lanna": "buildings/07_special/bridge.png",
+    "lv1_ww2": "eras/lv1_ww2/07_special/bridge_lv1.png",
+    "lv2_mw": "eras/lv2_mw/07_special/bridge_lv2.png",
+    "lv3_future": "eras/lv3_future/07_special/bridge_lv3.png"
+   }
+  },
+  {
+   "file": "buildings/07_special/ancient_arch.png",
+   "name_th": "ซุ้มประตูโบราณ",
+   "name_en": "ancient_arch",
+   "category": "สะพานและสิ่งก่อสร้างพิเศษ",
+   "source_image": "IMG_17753.jpg",
+   "size_px": [
+    211,
+    160
+   ],
+   "eras": {
+    "lv0_lanna": "buildings/07_special/ancient_arch.png",
+    "lv1_ww2": "eras/lv1_ww2/07_special/ancient_arch_lv1.png",
+    "lv2_mw": "eras/lv2_mw/07_special/ancient_arch_lv2.png",
+    "lv3_future": "eras/lv3_future/07_special/ancient_arch_lv3.png"
+   }
+  },
+  {
+   "file": "buildings/04_religion/naga_shrine.png",
+   "name_th": "ศาลพญานาค",
+   "name_en": "naga_shrine",
+   "category": "ศาสนาและพลังศักดิ์สิทธิ์",
+   "source_image": "IMG_17754.jpg",
+   "size_px": [
+    743,
+    754
+   ],
+   "eras": {
+    "lv0_lanna": "buildings/04_religion/naga_shrine.png",
+    "lv1_ww2": "eras/lv1_ww2/04_religion/naga_shrine_lv1.png",
+    "lv2_mw": "eras/lv2_mw/04_religion/naga_shrine_lv2.png",
+    "lv3_future": "eras/lv3_future/04_religion/naga_shrine_lv3.png"
+   }
+  },
+  {
+   "file": "resources/ore_rocks.png",
+   "name_th": "กองหินแร่ (แร่ทอง/แร่หลอมเหลว)",
+   "name_en": "ore_rocks",
+   "category": "ทรัพยากร",
+   "source_image": "IMG_17754.jpg",
+   "size_px": [
+    624,
+    466
+   ],
+   "note": "จุดเก็บแร่ ให้คนงานมาขุด"
+  },
+  {
+   "file": "effects/water/water_drop_large.png",
+   "name_th": "หยดน้ำ ใหญ่",
+   "name_en": "water_drop_large",
+   "category": "เอฟเฟกต์น้ำ",
+   "source_image": "IMG_17754.jpg",
+   "size_px": [
+    94,
+    132
+   ]
+  },
+  {
+   "file": "effects/water/water_drop_small.png",
+   "name_th": "หยดน้ำ เล็ก",
+   "name_en": "water_drop_small",
+   "category": "เอฟเฟกต์น้ำ",
+   "source_image": "IMG_17754.jpg",
+   "size_px": [
+    66,
+    91
+   ]
+  },
+  {
+   "file": "effects/water/water_drop_medium.png",
+   "name_th": "หยดน้ำ กลาง",
+   "name_en": "water_drop_medium",
+   "category": "เอฟเฟกต์น้ำ",
+   "source_image": "IMG_17754.jpg",
+   "size_px": [
+    91,
+    124
+   ]
+  },
+  {
+   "file": "effects/water/water_splash_crown.png",
+   "name_th": "น้ำกระเซ็น (มงกุฎ)",
+   "name_en": "water_splash_crown",
+   "category": "เอฟเฟกต์น้ำ",
+   "source_image": "IMG_17754.jpg",
+   "size_px": [
+    243,
+    156
+   ]
+  },
+  {
+   "file": "effects/water/water_ripple.png",
+   "name_th": "วงน้ำกระเพื่อม",
+   "name_en": "water_ripple",
+   "category": "เอฟเฟกต์น้ำ",
+   "source_image": "IMG_17754.jpg",
+   "size_px": [
+    210,
+    125
+   ]
+  },
+  {
+   "file": "effects/water/water_splash_wave.png",
+   "name_th": "น้ำสาด",
+   "name_en": "water_splash_wave",
+   "category": "เอฟเฟกต์น้ำ",
+   "source_image": "IMG_17754.jpg",
+   "size_px": [
+    246,
+    147
+   ]
+  },
+  {
+   "file": "effects/water/water_droplets.png",
+   "name_th": "ละอองน้ำ",
+   "name_en": "water_droplets",
+   "category": "เอฟเฟกต์น้ำ",
+   "source_image": "IMG_17754.jpg",
+   "size_px": [
+    179,
+    132
+   ]
+  },
+  {
+   "file": "nature/chili_bush.png",
+   "name_th": "ต้นพริก",
+   "name_en": "chili_bush",
+   "category": "พืช/ธรรมชาติ",
+   "source_image": "IMG_17751.jpg",
+   "size_px": [
+    513,
+    469
+   ],
+   "note": "ใช้ไฟล์พื้นขาวเพราะสะอาดกว่า"
+  },
+  {
+   "file": "nature/mulberry_bush.png",
+   "name_th": "ต้นหม่อน (ลูกหม่อน)",
+   "name_en": "mulberry_bush",
+   "category": "พืช/ธรรมชาติ",
+   "source_image": "IMG_17751.jpg",
+   "size_px": [
+    514,
+    479
+   ]
+  },
+  {
+   "file": "nature/cotton_bush.png",
+   "name_th": "ต้นฝ้าย",
+   "name_en": "cotton_bush",
+   "category": "พืช/ธรรมชาติ",
+   "source_image": "IMG_17755.jpg",
+   "size_px": [
+    520,
+    476
+   ]
+  },
+  {
+   "file": "nature/tree_cluster.png",
+   "name_th": "กลุ่มต้นไม้ (3 ต้น)",
+   "name_en": "tree_cluster",
+   "category": "พืช/ธรรมชาติ",
+   "source_image": "IMG_17752.jpg",
+   "size_px": [
+    1168,
+    943
+   ]
+  }
+ ],
+ "eras_note": "lv0_lanna = ภาพต้นฉบับ, lv1_ww2 = สงครามโลกครั้งที่ 2, lv2_mw = Modern Warfare, lv3_future = อนาคต (สิ่งก่อสร้างวาดใหม่ให้รูปทรงเปลี่ยนตามยุค; พืช/หินแร่/เอฟเฟกต์น้ำใช้ร่วมทุกยุค)"
+}
